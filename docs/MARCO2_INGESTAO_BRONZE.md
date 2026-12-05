@@ -59,9 +59,9 @@ O notebook exige acesso a `/Volumes/<catalog>/<schema>/<volume>/...`. Caso a con
 
 - [x] Script de exportação preparado e testado com arquivo sintético.
 - [x] Comparação local de linhas, colunas e valores de controle com a planilha recebida.
-- [ ] Upload dos cinco arquivos no Volume do Databricks realizado.
-- [ ] Notebook executado sem erros no workspace de destino.
-- [ ] Quatro tabelas Delta criadas e contagens reconciliadas.
+- [x] Quatro CSVs e `manifest.json` gerados no Volume `workspace.passos_magicos.pede_raw` a partir do XLSX oficial (relato de execução em 05/12/2026).
+- [x] Notebook `01_ingestao_bronze` executado sem erros no Databricks Free Edition (saída de execução compartilhada em 05/12/2026).
+- [x] Quatro tabelas Delta criadas; contagens reconciliadas: 860 + 1.014 + 1.156 + 1.062 = 4.092.
 
 Contagens de controle esperadas (não são novos resultados analíticos):
 
@@ -71,6 +71,20 @@ Contagens de controle esperadas (não são novos resultados analíticos):
 | 2023 | 1.014 | 48 |
 | 2024 | 1.156 | 50 |
 | 2025 | 1.062 | 51 |
+
+## Evidência de execução (05/12/2026)
+
+Ambiente: Databricks Free Edition; catálogo `workspace`, schema `passos_magicos`, Volume `pede_raw`.
+
+```text
+OK: `workspace`.`passos_magicos`.`bronze_pede_2022` — 860 registros; 42 colunas de origem
+OK: `workspace`.`passos_magicos`.`bronze_pede_2023` — 1014 registros; 48 colunas de origem
+OK: `workspace`.`passos_magicos`.`bronze_pede_2024` — 1156 registros; 50 colunas de origem
+OK: `workspace`.`passos_magicos`.`bronze_pede_2025` — 1062 registros; 51 colunas de origem
+Marco 2 — carga Bronze concluída. Iniciar Silver somente após revisão das regras do contrato.
+```
+
+A evidência acima é a **saída agregada compartilhada da execução**, não um atestado de validação semântica de todos os campos. Ainda são recomendadas consultas SQL independentes e verificações de qualidade na Silver. Nenhum dado individual foi versionado.
 
 ## Privacidade e limitações
 

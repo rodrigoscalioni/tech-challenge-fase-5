@@ -1,6 +1,6 @@
 # Fase 5 — Datathon Passos Mágicos
 
-Projeto de Engenharia de Dados e Analytics no Databricks, com AI/BI Dashboard e Genie. O código de Bronze foi preparado; a carga no Databricks ainda não foi executada.
+Projeto de Engenharia de Dados e Analytics no Databricks, com AI/BI Dashboard e Genie. **Marco 2 (Bronze) executado no Databricks Free Edition em 05/12/2026**: quatro tabelas Delta criadas e reconciliadas com a fonte oficial.
 
 ## Fonte oficial única
 
@@ -31,4 +31,4 @@ python -m pytest -q tests/
 
 Os CSVs, manifest e dados individuais devem ficar fora do GitHub público. Consulte o [guia Bronze](docs/MARCO2_INGESTAO_BRONZE.md), [contrato](docs/marco1/contrato_dados.json), [diagnóstico de qualidade](docs/marco1/resumo_qualidade.json), [decisões](docs/decisoes.md) e [instruções Genie](genie/instrucoes_semanticas.md).
 
-**Status:** código e documentação atualizados; validação da aba 2025 no processamento, carga Databricks, Silver, Gold, dashboard e testes Genie ainda pendentes.
+**Status (05/12/2026):** exportação e carga Bronze concluídas no Databricks; 4.092 registros conciliados com as quatro abas da fonte. Próximos passos: validar consultas agregadas no Unity Catalog, revisar o contrato de dados antes da Silver, construir Silver, Gold, dashboard e testes Genie. O processamento completo de qualidade e a unicidade de RA de 2025 ainda não foram validados na Silver.
