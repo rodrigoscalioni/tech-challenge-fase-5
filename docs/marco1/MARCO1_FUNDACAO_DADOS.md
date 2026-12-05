@@ -1,21 +1,22 @@
 # Fase 5 · Marco 1 — Fundação de Dados
 
-**Status:** contrato de dados v0.1 para validação.  
-**Fonte de registros individuais:** `BASE DE DADOS PEDE 2024 - DATATHON.xlsx`, com abas `PEDE2022`, `PEDE2023` e `PEDE2024`.  
+**Status:** contrato de dados v0.2 para validação.  
+**Fonte de registros individuais:** `BASE DE DADOS PEDE - DATATHON.xlsx`, com abas `PEDE2022`, `PEDE2023`, `PEDE2024` e `PEDE2025`.  
 **Demais arquivos:** referências metodológicas e contextuais, não novas fontes de registros individuais.
 
 ## 1. Decisão de modelagem
 
-A tabela principal terá granularidade **aluno-ano**, chave composta `(RA, ano)`. O mesmo RA pode existir em anos diferentes; isso é esperado e necessário para a análise longitudinal. A ingestão deve preservar o valor original de cada célula e o ano de origem.
+A tabela principal terá granularidade **aluno-ano**, chave composta `(RA, ano)`. De 2022 a 2024 o RA pode vincular o mesmo aluno após validação. **O RA de 2025 foi renumerado e não identifica o aluno com mesmo RA nos anos anteriores.** A ingestão deve preservar o valor original de cada célula e o ano de origem.
 
 | Fonte | Registros | Colunas | RAs únicos | INDE numérico | INDE sem valor numérico |
 |---|---:|---:|---:|---:|---:|
 | PEDE2022 | 860 | 42 | 860 | 860 | 0 |
 | PEDE2023 | 1.014 | 48 | 1.014 | 931 | 83 |
 | PEDE2024 | 1.156 | 50 | 1.156 | 1.054 | 102 |
-| **Total de observações** | **3.030** | — | — | **2.845** | **185** |
+| PEDE2025 | 1.062 | 51 | a validar | a validar | a validar |
+| **Total de observações** | **4.092** | — | — | **2.845 (2022–2024)** | **185 (2022–2024)** |
 
-### Sobreposição de RAs
+### Sobreposição de RAs (apenas 2022–2024)
 
 - 2022–2023: **600** estudantes.
 - 2023–2024: **765** estudantes.
@@ -25,6 +26,9 @@ A tabela principal terá granularidade **aluno-ano**, chave composta `(RA, ano)`
 Os nomes anonimizados coincidem em todos os RAs compartilhados, **mas são derivados do próprio número do RA** (ex.: `RA-1` → `Aluno-1`). Logo, a igualdade do nome não é uma prova independente de identidade. Devemos utilizar o RA como hipótese de vínculo, com sinalização de inconsistências de idade, gênero e ano de ingresso.
 
 ## 2. Achados de qualidade prioritários
+
+**2025:** 1.062 observações em 51 colunas, com domínio de RA isolado. Dados de qualidade de 2025 serão validados na execução completa.
+
 
 **INDE de 2023:** 82 ocorrências de `#N/A` e 1 de `#DIV/0!`. Elas se concentram em Fase 8 (63), Fase 7 (13), Fase 4 (6) e Fase 2 (1).
 

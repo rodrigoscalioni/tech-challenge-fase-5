@@ -20,7 +20,7 @@ def create_fixture(path: Path, *, with_formula=False):
                 + ''.join(f'<sheet name="{name}" sheetId="{i}" r:id="rId{i}"/>' for i, name in enumerate(SHEETS, 1))
                 + '</sheets></workbook>')
     rel = ('<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
-           + ''.join(f'<Relationship Id="rId{i}" Target="worksheets/sheet{i}.xml"/>' for i in range(1, 4))
+           + ''.join(f'<Relationship Id="rId{i}" Target="worksheets/sheet{i}.xml"/>' for i in range(1, len(SHEETS) + 1))
            + '</Relationships>')
     shared = ('<?xml version="1.0"?><sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
               '<si><t>RA</t></si><si><t>Nota</t></si><si><t>Teste</t></si><si><t>RA-1</t></si>'
@@ -36,7 +36,7 @@ def create_fixture(path: Path, *, with_formula=False):
         archive.writestr('xl/workbook.xml', workbook)
         archive.writestr('xl/_rels/workbook.xml.rels', rel)
         archive.writestr('xl/sharedStrings.xml', shared)
-        for i in range(1, 4):
+        for i in range(1, len(SHEETS) + 1):
             archive.writestr(f'xl/worksheets/sheet{i}.xml',
                              f'<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>{rows}</sheetData></worksheet>')
 
@@ -50,6 +50,9 @@ def test_exports_preserving_duplicates_errors_and_multiline(tmp_path):
     source = tmp_path / 'fixture.xlsx'
     create_fixture(source)
     manifest = export_workbook(source, tmp_path / 'export')
+    assert len(SHEETS) == 4
+    assert manifest['identity_rule'] == 'RA_2025_RENUMERADO'
+    assert manifest['sheets']['PEDE2025']['ra_namespace'] == '2025'
     for name in SHEETS:
         info = manifest['sheets'][name]
         assert info['row_count'] == 2

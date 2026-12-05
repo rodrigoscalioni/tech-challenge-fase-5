@@ -1,19 +1,15 @@
-# Registro de decisões e pendências técnicas
+# Decisões — PEDE 2022–2025
 
-| ID | Decisão / questão | Situação | Evidência / encaminhamento |
-|---|---|---|---|
-| D01 | Uma única planilha com três abas por ano | Confirmada | PEDE2022, PEDE2023, PEDE2024 |
-| D02 | Grão principal `RA + ano` | Proposta | Conferir unicidade e variações de atributos |
-| D03 | Preservar Bronze sem descartes | Proposta | 3.030 linhas esperadas |
-| D04 | Marcadores (`75`, `INCLUIR`, `#N/A`, `#DIV/0!`) não são notas | Proposta | Contrato v0.1, requer tratamento campo a campo |
-| D05 | Não reinterpretar código de fase 9 | Pendente | Confirmar regra de 2024 |
-| D06 | `Atingiu PV` ausente em 2023 e 2024 | Confirmada na planilha | Não inferir a partir de IPV |
-| D07 | Campos históricos replicados não substituem fonte do ano original | Proposta | Validar divergências e cobertura |
-| D08 | Ano de ingresso divergente entre observações | Pendente | Investigar 199 RAs entre 2023/2024 |
-| D09 | Não publicar Excel bruto no repositório público | Adotada | Dados individuais de estudantes |
-| D10 | Benchmark do Genie com consultas SQL | Planejada | Pelo menos cinco perguntas validadas |
-| D11 | Revisão editorial do repositório após conclusão de todos os marcos | Planejada | Apresentação end-to-end, não por etapas; preservar histórico técnico de commits |
+| Regra | Decisão |
+|---|---|
+| Fonte única | `BASE DE DADOS PEDE - DATATHON.xlsx` da FIAP com PEDE2022, PEDE2023, PEDE2024 e PEDE2025 |
+| Quantidade esperada | 860 / 1.014 / 1.156 / 1.062 registros e 42 / 48 / 50 / 51 colunas |
+| Chave e grão | (ra, ano) com namespace de RA isolado para 2025 |
+| RA 2025 | **Renumerado. Não cruzar individualmente com 2022–2024 por RA.** |
+| Séries | Comparar 2022–2025 apenas no agregado; trajetórias por RA em 2022–2024 após auditoria |
+| Qualidade | Preservar marcadores 75, INCLUIR, erros Excel e ausências sem convertê-los em zero |
+| Privacidade | Não versionar dados individuais ou arquivos exportados no GitHub |
+| Databricks | Bronze de quatro tabelas Delta prevista; execução ainda pendente |
+| Genie | Proibir perguntas de trajetória individual até 2025 sem chave confiável; validar ao menos cinco perguntas contra SQL |
 
-| D12 | Exportação OOXML por posição com CSVs textuais e manifest de hashes | Implementada, testes locais executados | [Marco 2](MARCO2_INGESTAO_BRONZE.md); upload e execução Databricks pendentes |
-
-**Próxima revisão:** executar o notebook Bronze no Databricks, registrar evidências agregadas e iniciar a Silver.
+A planilha oficial deve ser tratada como a única fonte dos registros. Os demais relatórios são referências metodológicas.

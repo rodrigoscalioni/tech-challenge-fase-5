@@ -1,21 +1,23 @@
 {
-  "id": "fase5_pede_contrato_v0.1",
+  "id": "fase5_pede_contrato_v0.2",
   "status": "proposta_a_validar",
   "source": {
-    "arquivo": "BASE DE DADOS PEDE 2024 - DATATHON.xlsx",
+    "arquivo": "BASE DE DADOS PEDE - DATATHON.xlsx",
     "abas": {
       "PEDE2022": 2022,
       "PEDE2023": 2023,
-      "PEDE2024": 2024
+      "PEDE2024": 2024,
+      "PEDE2025": 2025
     },
     "documentos_contexto": [
       "Relatórios PEDE 2020-2022",
       "Relatórios de atividades 2020-2023",
       "Dicionário Dados Datathon.pdf",
       "PEDE_ Pontos importantes.docx"
-    ]
+    ],
+    "url_oficial": "https://github.com/FIAP/Pos_Tech_DTAT/blob/main/Fase%205/Datathon/BASE%20DE%20DADOS%20PEDE%20-%20DATATHON.xlsx"
   },
-  "grao_gold": "um estudante (RA) em um ano de observação (2022/2023/2024)",
+  "grao_gold": "estudante-ano (2022–2025) com domínio de RA 2025 independente",
   "chave": [
     "ra",
     "ano"
@@ -28,7 +30,8 @@
     "gold_kpis_anuais": "agregacoes por ano, grupo e disponibilidade",
     "gold_evolucao_coortes": "medidas entre alunos compartilhados nos dois/três anos",
     "gold_transicoes_pedras": "classificacoes originais e transicao por RA/ano",
-    "gold_genie": "somente campos agregaveis e descricoes semanticas, sem dados sensiveis em texto livre"
+    "gold_genie": "somente campos agregaveis e descricoes semanticas, sem dados sensiveis em texto livre",
+    "bronze_pede_2025": "cópia dos valores da aba de 2025 com namespace independente"
   },
   "normalizacao": {
     "fase": {
@@ -84,18 +87,22 @@
     "mudancas de idade anomalas geram flag",
     "genero divergente gera flag",
     "excluir campos restritos do Genie",
-    "tabelas Gold com denominador de indicadores validos e numerador explicito"
+    "tabelas Gold com denominador de indicadores validos e numerador explicito",
+    "Proibir junções de alunos entre 2025 e 2022–2024 por RA",
+    "Exigir quatro abas e validar contagens para o ano 2025"
   ],
   "estimativas_de_controle": {
     "linhas": {
       "2022": 860,
       "2023": 1014,
-      "2024": 1156
+      "2024": 1156,
+      "2025": 1062
     },
     "inde_valido": {
       "2022": 860,
       "2023": 931,
-      "2024": 1054
+      "2024": 1054,
+      "2025": null
     },
     "ra_em_comum": {
       "2022_2023": 600,
@@ -115,5 +122,16 @@
     "validar a correspondencia dos RAs com a documentacao, pois Nome Anonimizado e derivado de RA",
     "decidir regra de reconciliacao do Ano ingresso",
     "confirmar tratamento de Fase 8 e seus indicadores indisponiveis"
-  ]
+  ],
+  "identidade": {
+    "regra": "RAs 2025 renumerados: não representam alunos de 2022–2024 com mesmo RA",
+    "dominios": {
+      "PEDE2022": "historico_2022_2024",
+      "PEDE2023": "historico_2022_2024",
+      "PEDE2024": "historico_2022_2024",
+      "PEDE2025": "2025"
+    },
+    "joins_individuais_2025_historico": "proibidos",
+    "comparacao_2025_historico": "somente agregada"
+  }
 }

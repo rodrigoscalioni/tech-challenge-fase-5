@@ -20,7 +20,8 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
-SHEETS = ("PEDE2022", "PEDE2023", "PEDE2024")
+SHEETS = ("PEDE2022", "PEDE2023", "PEDE2024", "PEDE2025")
+IDENTITY_RULE = "RA_2025_RENUMERADO"
 MAIN = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 REL_OFFICE = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 REL_PACKAGE = "http://schemas.openxmlformats.org/package/2006/relationships"
@@ -121,6 +122,7 @@ def export_workbook(source: Path, destination: Path) -> dict:
     destination.mkdir(parents=True, exist_ok=True)
     manifest = {
         "format_version": 1,
+        "identity_rule": IDENTITY_RULE,
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "source_filename": source.name,
         "source_sha256": sha256_file(source),
@@ -182,6 +184,7 @@ def export_workbook(source: Path, destination: Path) -> dict:
             duplicates = sorted([name for name, freq in Counter(original_headers).items() if freq > 1])
             manifest["sheets"][sheet] = {
                 "year": int(sheet[-4:]),
+                "ra_namespace": "2025" if sheet == "PEDE2025" else "historico_2022_2024",
                 "csv_filename": path.name,
                 "csv_sha256": sha256_file(path),
                 "source_header_row": header_row,

@@ -1,9 +1,9 @@
 # Databricks notebook source
 # MAGIC %md
 # MAGIC # Fase 5 — Marco 2: Ingestão Bronze PEDE
-# MAGIC Fonte: uma planilha Excel, três abas convertidas em CSVs **restritos**.
+# MAGIC Fonte: uma planilha Excel, quatro abas convertidas em CSVs **restritos**.
 # MAGIC Não apresentar dados individuais em `display()` ou logs públicos.
-# MAGIC Pré-requisito: upload dos três CSVs + `manifest.json` na raiz de um Volume do Unity Catalog.
+# MAGIC Pré-requisito: upload dos quatro CSVs + `manifest.json` na raiz de um Volume do Unity Catalog.
 
 # COMMAND ----------
 
@@ -42,12 +42,15 @@ if not manifest_path.is_file():
 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 if manifest.get("format_version") != 1:
     raise ValueError("Versão de manifest não suportada")
+if manifest.get("identity_rule") != "RA_2025_RENUMERADO":
+    raise ValueError("Manifest sem regra do RA renumerado de 2025")
 
 # Controles definidos no Marco 1. Não devem ser alterados para 'fazer o teste passar'.
 EXPECTED = {
     "PEDE2022": {"rows": 860, "columns": 42},
     "PEDE2023": {"rows": 1014, "columns": 48},
     "PEDE2024": {"rows": 1156, "columns": 50},
+    "PEDE2025": {"rows": 1062, "columns": 51},
 }
 
 
@@ -69,6 +72,9 @@ def validated_csv(sheet_name: str, config: dict):
     csv_name = f"{sheet_name.lower()}.csv"
     if sheet.get("csv_filename") != csv_name:
         raise ValueError(f"Nome do CSV inesperado para {sheet_name}")
+    expected_ns = "2025" if sheet_name == "PEDE2025" else "historico_2022_2024"
+    if sheet.get("ra_namespace") != expected_ns:
+        raise ValueError(f"RA namespace inválido para {sheet_name}")
     ncols = config["columns"]
     if sheet.get("row_count") != config["rows"] or sheet.get("column_count") != ncols:
         raise ValueError(f"Manifest incompatível com as contagens oficiais de {sheet_name}")
@@ -115,6 +121,7 @@ def validated_csv(sheet_name: str, config: dict):
     return (
         df.withColumn("_source_sheet", F.lit(sheet_name))
         .withColumn("_source_year", F.lit(sheet["year"]).cast("int"))
+        .withColumn("_ra_namespace", F.lit(expected_ns))
         .withColumn("_source_file_sha256", F.lit(manifest["source_sha256"]))
         .withColumn("_ingested_at_utc", F.current_timestamp())
     )

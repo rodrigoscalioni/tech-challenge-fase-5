@@ -1,15 +1,5 @@
 # Dados e privacidade
 
-Esta pasta não contém os registros individuais da planilha PEDE.
+Fonte de registros única: [`BASE DE DADOS PEDE - DATATHON.xlsx`](https://github.com/FIAP/Pos_Tech_DTAT/blob/main/Fase%205/Datathon/BASE%20DE%20DADOS%20PEDE%20-%20DATATHON.xlsx), com quatro abas PEDE2022 a PEDE2025. Guarde o XLSX apenas em `data/raw/` no seu ambiente; não publique arquivos de alunos, CSVs, manifest ou registros individuais.
 
-## Fonte
-
-A fonte de dados é um único arquivo Excel fornecido no contexto do Datathon:
-
-`BASE DE DADOS PEDE 2024 - DATATHON.xlsx`
-
-Abas esperadas: `PEDE2022`, `PEDE2023` e `PEDE2024`.
-
-Coloque uma cópia autorizada do arquivo em `data/raw/` apenas **localmente**. Essa pasta e todos os seus arquivos são ignorados pelo Git. Não disponibilize registros de alunos, nem mesmo anonimizados, em issues, logs públicos ou capturas de tela.
-
-O diagnóstico agregado e o dicionário técnico estão disponíveis em [docs/marco1](../docs/marco1/).
+**RA de 2025 foi renumerado.** O mesmo RA em 2024 e 2025 não identifica o mesmo aluno. Compare 2025 com anos anteriores somente em agregados.

@@ -1,6 +1,6 @@
 {
-  "status": "diagnostico_arquivo_original",
-  "arquivo": "BASE DE DADOS PEDE 2024 - DATATHON.xlsx",
+  "status": "diagnostico_fonte_2022_2025_parcial",
+  "arquivo": "BASE DE DADOS PEDE - DATATHON.xlsx",
   "abas": {
     "2022": {
       "linhas": 860,
@@ -32,23 +32,33 @@
       "cabecalhos_duplicados": {
         "Ativo/ Inativo": 2
       }
+    },
+    "2025": {
+      "linhas": 1062,
+      "colunas": 51,
+      "ra_unicos": null,
+      "ra_duplicados": null,
+      "inde_numerico": null,
+      "inde_nao_numerico": null,
+      "observacao": "Validar indicadores e unicidade de RA no processamento."
     }
   },
   "sobreposicao_ra": {
     "2022_2023": 600,
     "2022_2024": 472,
     "2023_2024": 765,
-    "all3": 468
+    "all3": 468,
+    "2025_com_anteriores": "Não aplicável: RA foi renumerado em 2025"
   },
   "verificacao_identidade": {
     "2022_2023": {
       "common": 600,
       "name_differ": 0,
       "age_delta_counts": {
-        "1": 492,
         "0": 105,
-        "-3": 2,
-        "3": 1
+        "1": 492,
+        "3": 1,
+        "-3": 2
       },
       "ingresso_differ": 0,
       "gender_differ_after_normalization": 12,
@@ -59,11 +69,11 @@
       "common": 472,
       "name_differ": 0,
       "age_delta_counts": {
-        "2": 395,
         "1": 71,
+        "2": 395,
         "3": 3,
-        "-2": 2,
-        "4": 1
+        "4": 1,
+        "-2": 2
       },
       "ingresso_differ": 192,
       "gender_differ_after_normalization": 10,
