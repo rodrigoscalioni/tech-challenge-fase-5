@@ -297,3 +297,16 @@ A segunda consulta da auditoria 02f, que procura **equivalentes numéricos de 75
 **Decisão provisória:** manter os valores originais na Silver e o status `fora_escala`. O fato de estarem próximos de 10 sugere investigar arredondamentos ou fórmulas, mas não autoriza truncar para 10 nem arredondar sem validar a metodologia PEDE. A comparação para sensibilidade deve usar dois cenários: (1) estrito, excluindo valores maiores que 10; (2) *hipotético*, incluindo os valores no intervalo (10,10,05] como 10. Nenhuma mudança na Silver física antes do aceite.
 
 **Consulta seguinte:** [`sql/02g_impacto_tolerancia_indicadores.sql`](../../sql/02g_impacto_tolerancia_indicadores.sql). Contém duas consultas agregadas: extremos dos valores fora de escala e impacto da hipótese de tolerância sobre as médias de IPV 2023 e IAA 2024.
+
+## Auditoria 02g — sensibilidade das médias (resultado 2 de 2)
+
+Resultado agregado da segunda consulta SQL `sql/02g_impacto_tolerancia_indicadores.sql` compartilhado em 06/12/2026:
+
+| Ano | Indicador | N estrito | N candidato (10, 10,05] | Média estrita | Média com teto hipotético | Diferença |
+|---|---|---:|---:|---:|---:|---:|
+| 2023 | IPV | 912 | 26 | 7,971390 | 8,027620 | +0,056230 |
+| 2024 | IAA | 932 | 122 | 8,352651 | 8,543331 | +0,190680 |
+
+**Leitura:** a maior parte da mudança da média vem da **inclusão de 26/122 valores antes excluídos**, e não do ajuste de centésimos acima de 10 para 10. A diferença de ~0,191 ponto em IAA 2024 é relevante o suficiente para documentar no dashboard/denominadores. Este resultado demonstra impacto de um **cenário hipotético** e não aprova automaticamente mudar a Silver.
+
+**Ainda pendente:** primeira saída do 02g, com menores/maiores valores e distribuição das extrapolações, necessária para definir limiar de tolerância e validar que todos os candidatos estão suficientemente próximos do teto. Não alterar a tabela física Silver, nem substituí-la sem testes. Se a regra for aprovada, criar indicador analítico derivado e flag de ajuste, mantendo valor original e ambos os cenários auditáveis.
