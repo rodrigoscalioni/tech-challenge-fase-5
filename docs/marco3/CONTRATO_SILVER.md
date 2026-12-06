@@ -162,3 +162,11 @@ Consulta sobre `workspace.passos_magicos.silver_aluno_ano` executada em 06/12/20
 **Resultado confirmado:** não há divergências fora do grupo `ALFA`, e todos os demais registros de 2024–2025 contêm códigos iguais nas duas colunas. Isso caracteriza duplicação do código entre os campos, **não demonstra** equivalência entre prefixo numérico e fase pedagógica. Manter os 1.949 registros com `fase_status = codigo_sem_mapeamento` até confirmar significado em documentação oficial.
 
 **Próximas verificações:** analisar os códigos `fase_original` × `fase_ideal_original` apenas em agregados, buscar definição formal de fases e de turmas, e testar a qualidade dos demais indicadores da Silver antes de finalizar o Marco 3.
+
+## Referência externa para validar fase 9 de 2024
+
+O [Relatório de Atividades 2024 da Passos Mágicos](https://passosmagicos.org.br/wp-content/uploads/2025/05/relatorio_de_atividades_2024_compressed.pdf) apresenta, no quadro **Alunos e turmas por fase** (página indicada como 15 no documento), uma **Fase 9 com 38 alunos**, exatamente a quantidade do código `9` observado em `PEDE2024`. A [carta aberta de 2022](https://passosmagicos.org.br/carta-aberta-fases-de-aprendizagem/) também descreve uma organização por fases de aprendizagem.
+
+A coincidência das contagens fortalece a hipótese de que o código isolado `9` de 2024 corresponda à Fase 9. **Ainda não alterar a transformação** sem comparar também os totais dos demais prefixos de 2024 com o quadro oficial e investigar as divergências de escopo/contagens entre relatório e base PEDE. Não extrapolar essa hipótese para prefixos 9, 10 e 11 de 2025 automaticamente.
+
+Próxima consulta de validação: agregar `fase_original` de 2024 por `ALFA` ou prefixo numérico, comparar os resultados ao quadro do relatório e registrar exceções.
