@@ -72,7 +72,16 @@ Resultados agregados informados a partir da execução do notebook no Databricks
 | 2024 | 1.156 | 1.156 | 0 | 1.054 | 102 |
 | 2025 | 1.062 | 1.062 | 0 | 1.062 | 0 |
 
-Não houve RA duplicado em um mesmo ano. **INDE numérico conversível não significa INDE validado dentro da escala 0–10**; é necessário verificar mínimos, máximos e eventuais sentinelas numéricas.
+Não houve RA duplicado em um mesmo ano. Os **3.907 INDEs numericamente conversíveis foram validados dentro da escala 0–10**; os 185 restantes são marcadores de dados indisponíveis, que permanecerão nulos analíticos com indicação da causa.
+
+| Ano | INDE mínimo numérico | INDE máximo numérico | Valores abaixo de 0 | Valores acima de 10 | Sentinela 75 |
+|---|---:|---:|---:|---:|---:|
+| 2022 | 3,032 | 9,442 | 0 | 0 | 0 |
+| 2023 | 3,745541667 | 9,3712 | 0 | 0 | 0 |
+| 2024 | 3,7894777778 | 9,531325 | 0 | 0 | 0 |
+| 2025 | 2,6900000000000004 | 9,76 | 0 | 0 | 0 |
+
+A comparação acima é **somente de escala e conversibilidade**; a comparabilidade metodológica do índice entre anos ainda exige cuidado. O cálculo é obtido diretamente das colunas correntes e foi executado no Databricks em 05/12/2026.
 
 A distribuição da coluna `Fase` encontrou **8 categorias em 2022**, **9 em 2023**, **72 em 2024** e **88 em 2025**. Em 2025: `ALFA` = 73, os códigos com prefixo 9 somam **32** (`9A`, `9B`, `9H`, `9M`), os de prefixo 10 somam **14** (`10A`, `10M`) e `11A` soma **30**. Assim, **76 registros** utilizam prefixos 9/10/11 e não devem ser forçados para fases 1–8. Em 2024, o código isolado `9` representa **38 registros**, também pendentes de confirmação semântica.
 
@@ -84,3 +93,9 @@ A distribuição da coluna `Fase` encontrou **8 categorias em 2022**, **9 em 202
 2. Confirmar a definição do INDE corrente 2023 e eventual divergência com `INDE 23`.
 3. Definir a categoria de fase 9 e o tratamento de 2025 antes de padronizar séries.
 4. Testar normalizações e flags com dados sintéticos; só depois publicar `silver_aluno_ano`.
+
+## Primeira construção controlada (a executar)
+
+O notebook [`02b_construcao_silver.py`](../../notebooks/02b_construcao_silver.py) prepara uma tabela restrita `workspace.passos_magicos.silver_aluno_ano` por ano/aluno, com indicadores correntes, valores originais, estados de validade e rastreabilidade. Ele **não sobrescreve uma Silver existente**. Exclui nomes, datas de nascimento, escolas, recomendações e textos psicossociais. Conserva o RA apenas na tabela restrita para análises longitudinais futuras de 2022–2024, nunca juntando 2025 aos anos anteriores.
+
+Fases codificadas de 2024 e 2025 são mantidas no original e têm `fase_status = codigo_sem_mapeamento`, sem interpretações pedagógicas inventadas. Divergências longitudinais por idade/gênero/ingresso serão adicionadas em versão posterior, após auditoria da regra. A tabela de Silver não deve ser conectada diretamente ao Genie gerencial.
