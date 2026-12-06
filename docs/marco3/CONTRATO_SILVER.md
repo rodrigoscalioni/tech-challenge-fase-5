@@ -254,3 +254,30 @@ A cobertura de Inglês é de apenas **1.567/4.092 (38,29%)** — investigar ofer
 **Atenção metodológica:** a contagem de `fora_escala` não identifica ainda *quais* indicadores, valores ou causas motivaram os registros; erros de arredondamento e valores realmente inválidos precisam ser diferenciados, mantendo o valor original e o motivo. Não imputar zeros nem eliminar linhas.
 
 **Próximo teste:** executar [`sql/02e_detalhamento_status_indicadores.sql`](../../sql/02e_detalhamento_status_indicadores.sql), que agrupa por ano, indicador e status inválido para localizar as 148 ocorrências. Depois, investigar as regras por fase e a disponibilidade das disciplinas antes de modelar médias na Gold.
+
+## Auditoria 02e — status de indicadores (06/12/2026)
+
+**Fonte:** CSV exportado da consulta `sql/02e_detalhamento_status_indicadores.sql` no SQL Editor do Databricks, com 29 linhas agregadas e colunas `ano`, `indicador`, `situacao`, `quantidade`. Não inclui dados individuais; o CSV de trabalho não deve ser versionado.
+
+### Fora da escala
+
+| Ano | Indicador | Status | Ocorrências |
+|---|---|---|---:|
+| 2023 | IPV | `fora_escala` | 26 |
+| 2024 | IAA | `fora_escala` | 122 |
+| **Total** | | | **148** |
+
+As 148 ocorrências correspondem a **registros aluno-ano**; não a 148 estudantes únicos. Essas são as únicas combinações com `fora_escala` no arquivo.
+
+### Estados de ausência e marcador
+
+- INDE: 83 marcadores em 2023 e 102 em 2024.
+- IPP: 860 ausências estruturais em 2022 (a coluna não existe).
+- Inglês: ausente em 577 (2022), 680 (2023), 682 (2024) e 586 (2025) registros.
+- Matemática e Português: 30 ausências cada em 2025.
+- Sem entradas `nao_numerico` no CSV, após classificação vigente da Silver.
+- A soma dos status `ausente` e `marcador` **não equivale a alunos distintos**; cada linha representa um campo/ano/status.
+
+**Possível divergência a investigar:** a análise anterior da fonte mencionava valores sentinela numéricos `75` na coluna IAA de 2024, mas a consulta 02e não retorna status `marcador` para IAA em 2024 (traz 102 `ausente` e 122 `fora_escala`). Um valor como `75.0` pode ter sido classificado como fora da escala em vez de marcador se o tratamento verificou somente a string literal `75`. Isto é **hipótese, não fato**; executar [`sql/02f_investigar_fora_escala.sql`](../../sql/02f_investigar_fora_escala.sql) antes de qualquer correção de código.
+
+**Decisão temporária:** manter Silver v1 e visão de fases v2 intactas. Não imputar zero, não recalcular indicadores e não promover IAA/IPV fora de escala à Gold até auditar a representação numérica.
