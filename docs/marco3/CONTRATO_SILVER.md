@@ -192,3 +192,21 @@ Conferência da tabela **Alunos e turmas por fase**, página 15 do Relatório de
 **Decisão para próxima versão:** criar um campo derivado `fase_proposta` de 2024, auditável e distinto de `fase_original`, conservando marcação de validação baseada no relatório oficial. Evitar reconstruir ou sobrescrever a Silver v1 sem migração/testes.
 
 **2025 permanece em análise independente.** O [portal de indicadores de 2025](https://passosmagicos.org.br/impacto-e-transparencia/) menciona explicitamente fases 8 a 10 e fase 11, tornando os códigos 10/11 plausíveis como fases reais, mas isso não valida automaticamente o mapeamento por prefixo na base PEDE2025, cujo universo (1.062) é diferente dos 1.350 aprendizes informados no portal. Próxima comparação: agrupar dados de 2025 em ALFA, 1–3, 4–7, 8–10 e 11 e confrontar com o perfil público apenas de forma agregada, reconhecendo a diferença de população.
+
+## Confirmação da distribuição de fases de 2025
+
+Consulta agregada executada no SQL Editor sobre 1.062 registros PEDE2025:
+
+| Faixa | Estudantes PEDE | % PEDE | % de referência divulgado pela ONG |
+|---|---:|---:|---:|
+| ALFA | 73 | 6,87% | 7% |
+| 1–3 | 483 | 45,48% | 45% |
+| 4–7 | 401 | 37,76% | 38% |
+| 8–10 | 75 | 7,06% | 7% |
+| 11 | 30 | 2,82% | 3% |
+| **Total** | **1.062** | **100%** | **100%** |
+
+Fonte para os grupos e percentuais arredondados da ONG: [Indicadores de Impacto 2025](https://passosmagicos.org.br/impacto-e-transparencia/). O maior desvio absoluto é **0,48 ponto percentual**. Evidência forte de que o prefixo numérico em 2025 reflete a fase de aprendizagem, corroborando a correspondência quase completa por fase no relatório de 2024. A população total das fontes pode ser diferente. A coincidência não valida vínculo individual dos RAs entre 2025 e anos anteriores.
+
+**Decisão de próxima versão:** mapear separadamente ALFA e prefixos numéricos de 1 a 9 em 2024 e de 1 a 11 em 2025, preservando `fase_original` e `turma_original` e mantendo flag de origem/metodologia. Não reutilizar a Silver v1 por sobrescrita; testar a visão `silver_aluno_ano_fases_v2` antes de usá-la na Gold.
+
