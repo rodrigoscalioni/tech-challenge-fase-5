@@ -423,3 +423,24 @@ Há **199 pares com ingresso divergente (26,0% dos 765)**: 189/199 (**95%**) des
 **Decisão de qualidade:** conservar valores originais dos três anos; não alterar automaticamente o ano de ingresso em nenhum par; não eliminar alunos por divergência cadastral. A coorte longitudinal pode continuar em caráter exploratório, com flag para registros de ingresso divergente. Não cruzar individualmente os RAs de 2025.
 
 **Próxima verificação:** consulta [`sql/02k_diagnostico_ano_ingresso_2024.sql`](../../sql/02k_diagnostico_ano_ingresso_2024.sql), que verifica para qual período o ano de ingresso foi alterado em 2024 sem imprimir RAs. O objetivo é avaliar concentração no novo ano de referência e diferenciar hipótese de recadastro versus reingresso, sem atribuir causa não comprovada.
+
+## Auditoria 02k — destino do ano de ingresso em 2024 (06/12/2026)
+
+Resultado da consulta `sql/02k_diagnostico_ano_ingresso_2024.sql` executada no Databricks, com pares de RA de 2023 e 2024 (2025 excluído):
+
+| Delta 2024 menos 2023 | Destino reportado em 2024 | Pares |
+|---|---|---:|
+| Sem mudança | 2023 | 245 |
+| Sem mudança | Até 2022 | 321 |
+| +1 ano | Até 2022 | 29 |
+| +2 anos | Até 2022 | 81 |
+| +3 anos ou mais | Até 2022 | 79 |
+| −1 ano | Até 2022 | 2 |
+| −2 anos | Até 2022 | 8 |
+| **Total** | | **765** |
+
+Dos **199 pares com ano de ingresso divergente**, **todos passaram a declarar um ano de ingresso até 2022**, mesmo os 189 que deslocaram o ano para mais recente. **Nenhum desses 199 foi recadastrado com ano de ingresso 2023 ou 2024**, no campo observado. Entre os 566 sem divergência, 245 reportam 2023 em ambas as abas e 321 reportam ano até 2022.
+
+**Interpretação e decisão:** os dados não sustentam a hipótese de que a divergência indique, por si só, reingresso ocorrido em 2024. Continuam plausíveis revisão cadastral retrospectiva, mudança do critério de ingresso ou erro de preenchimento. O evento de evasão ou reingresso não está comprovado; não usar as diferenças para identificar entradas/saídas individuais. Preservar `ano_ingresso_reportado` ano a ano e sinalizar divergências quando fizer análises de coorte. Nenhuma linha individual descartada nem Silver física alterada.
+
+**Encerramento da primeira rodada de qualidade Silver:** Bronze e Silver reconciliadas, mapeamento das fases v2 validado por total e referência, ajuste analítico de IPV/IAA v3 auditado, e vínculos longitudinais 2022–2024 descritos com ressalvas (12 divergências no gênero declarado; quatro pares com idade atípica; 199 alterações do ano de ingresso). 2025 permanece isolado para joins individuais. Isso permite iniciar **Gold agregada**, com denominadores explícitos, métricas não causais, e bloqueio de dados de nível aluno para Genie.

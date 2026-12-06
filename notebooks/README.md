@@ -19,3 +19,5 @@ Tolerância auditável de teto de escala (a executar): [`sql/02h_teto_tolerancia
 Auditoria 02h executada em 06/12/2026: visão restrita Silver v3 criada e conciliada; primeira auditoria de vínculo 2022–2024 em [\`02i_auditoria_longitudinal.sql\`](../sql/02i_auditoria_longitudinal.sql), somente leitura.
 
 A auditoria longitudinal 02i foi executada em 06/12/2026; resultados agregados registrados no [contrato Silver](../docs/marco3/CONTRATO_SILVER.md). Próxima consulta: [\`sql/02j_distribuicao_divergencias_longitudinais.sql\`](../sql/02j_distribuicao_divergencias_longitudinais.sql), somente leitura.
+
+A auditoria 02k foi executada em 06/12/2026 e fundamenta o encerramento da primeira rodada Silver. A primeira visão Gold, **ainda não executada no Databricks**, está em [`sql/03a_gold_indicadores_ano.sql`](../sql/03a_gold_indicadores_ano.sql).
