@@ -149,3 +149,16 @@ Resultado da consulta agregada executada sobre `workspace.passos_magicos.silver_
 As quantidades de divergências coincidem numericamente com a quantidade de registros `ALFA` por ano (196 e 73), mas a consulta executada **não cruzou explicitamente** a divergência com `ALFA`. Precisamos confirmar esse cruzamento em um teste específico.
 
 A igualdade `Fase = Turma` em grande parte das linhas indica reutilização do código entre os dois campos, **não demonstra que o prefixo de cada código corresponde a uma fase pedagógica**. Permanecem 1.949 registros com código de fase ainda não mapeado na Silver. Não substituir os valores originais, nem aplicar mapeamento de prefixos 9, 10 ou 11 até validar a semântica em documentos oficiais.
+
+## Validação específica das divergências Fase × Turma
+
+Consulta sobre `workspace.passos_magicos.silver_aluno_ano` executada em 06/12/2026, agrupando `ALFA`, igualdade `Fase = Turma` e outras divergências:
+
+| Ano | Alfabetização (ALFA) | Fase igual à Turma | Outra divergência |
+|---|---:|---:|---:|
+| 2024 | 196 | 960 | 0 |
+| 2025 | 73 | 989 | 0 |
+
+**Resultado confirmado:** não há divergências fora do grupo `ALFA`, e todos os demais registros de 2024–2025 contêm códigos iguais nas duas colunas. Isso caracteriza duplicação do código entre os campos, **não demonstra** equivalência entre prefixo numérico e fase pedagógica. Manter os 1.949 registros com `fase_status = codigo_sem_mapeamento` até confirmar significado em documentação oficial.
+
+**Próximas verificações:** analisar os códigos `fase_original` × `fase_ideal_original` apenas em agregados, buscar definição formal de fases e de turmas, e testar a qualidade dos demais indicadores da Silver antes de finalizar o Marco 3.
