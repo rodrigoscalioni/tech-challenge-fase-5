@@ -226,3 +226,31 @@ Resultado independente no SQL Editor sobre `workspace.passos_magicos.silver_alun
 **Status técnico:** a visão de mapeamento v2 foi criada e reconciliada com 4.092 registros. A Silver física v1 continua preservada. Os 1.949 códigos de 2024–2025 antes pendentes agora têm um nível derivado documentado. **Status semântico:** o mapeamento é sustentado por correspondência agregada a relatórios, mas não substitui uma validação contratual linha a linha; a diferença de dois estudantes de 2024 permanece registrada.
 
 **Próxima etapa:** auditar cobertura e status dos demais indicadores originais, preservando os dados sensíveis da Bronze e evitando expor `silver_aluno_ano` ou `silver_aluno_ano_fases_v2` diretamente ao Genie. Consulta em [`sql/02d_auditoria_indicadores_silver.sql`](../../sql/02d_auditoria_indicadores_silver.sql). A Gold só deve usar campos aprovados e agregados com denominadores explícitos.
+
+## Auditoria 02d — cobertura dos indicadores (06/12/2026)
+
+Consulta `sql/02d_auditoria_indicadores_silver.sql` executada no Databricks e exportada como CSV de **resultados agregados**. As quantidades abaixo representam registros com status `valido` em cada indicador (não são necessariamente o total de notas preenchidas na origem).
+
+| Indicador | 2022 | 2023 | 2024 | 2025 |
+|---|---:|---:|---:|---:|
+| INDE | 860 | 931 | 1.054 | 1.062 |
+| IAA | 860 | 951 | 932 | 1.062 |
+| IEG | 860 | 938 | 1.156 | 1.062 |
+| IPS | 860 | 945 | 1.054 | 1.062 |
+| IPP | 0* | 938 | 1.054 | 1.062 |
+| IDA | 860 | 937 | 1.055 | 1.062 |
+| IPV | 860 | 912 | 1.054 | 1.062 |
+| IAN | 860 | 1.014 | 1.156 | 1.062 |
+| Matemática | 858 | 937 | 1.051 | 1.032 |
+| Português | 858 | 937 | 1.050 | 1.032 |
+| Inglês | 283 | 334 | 474 | 476 |
+
+* `IPP` não existe na planilha 2022: indisponibilidade estrutural, **não** 860 erros de alunos.
+
+Resultados de qualidade: **26 estudantes em 2023 e 122 em 2024** apresentam ao menos um entre os indicadores/notas IAA, IEG, IPS, IPP, IDA, IPV, IAN, Matemática, Português ou Inglês com status `fora_escala`. **148 registros distintos ao todo (3,62% de 4.092)**; a contagem considera pessoas-ano, não quantidades de campos inválidos. Em 2022 e 2025, zero registros nessa condição. O INDE numérico de todos os anos já foi validado dentro da escala 0–10.
+
+A cobertura de Inglês é de apenas **1.567/4.092 (38,29%)** — investigar oferta, aplicabilidade por fase e marcações de ausência, sem atribuir notas zero. Em 2025, os sete indicadores PEDE principais têm 1.062 valores válidos cada, mas Matemática/Português têm 1.032 e Inglês 476.
+
+**Atenção metodológica:** a contagem de `fora_escala` não identifica ainda *quais* indicadores, valores ou causas motivaram os registros; erros de arredondamento e valores realmente inválidos precisam ser diferenciados, mantendo o valor original e o motivo. Não imputar zeros nem eliminar linhas.
+
+**Próximo teste:** executar [`sql/02e_detalhamento_status_indicadores.sql`](../../sql/02e_detalhamento_status_indicadores.sql), que agrupa por ano, indicador e status inválido para localizar as 148 ocorrências. Depois, investigar as regras por fase e a disponibilidade das disciplinas antes de modelar médias na Gold.
