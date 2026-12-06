@@ -281,3 +281,19 @@ As 148 ocorrências correspondem a **registros aluno-ano**; não a 148 estudante
 **Possível divergência a investigar:** a análise anterior da fonte mencionava valores sentinela numéricos `75` na coluna IAA de 2024, mas a consulta 02e não retorna status `marcador` para IAA em 2024 (traz 102 `ausente` e 122 `fora_escala`). Um valor como `75.0` pode ter sido classificado como fora da escala em vez de marcador se o tratamento verificou somente a string literal `75`. Isto é **hipótese, não fato**; executar [`sql/02f_investigar_fora_escala.sql`](../../sql/02f_investigar_fora_escala.sql) antes de qualquer correção de código.
 
 **Decisão temporária:** manter Silver v1 e visão de fases v2 intactas. Não imputar zero, não recalcular indicadores e não promover IAA/IPV fora de escala à Gold até auditar a representação numérica.
+
+## Auditoria 02f — extrapolações pequenas de escala (06/12/2026)
+
+Duas saídas agregadas do SQL Editor, sem dados individuais:
+
+| Ano | Indicador | Classificação | Ocorrências |
+|---|---|---|---:|
+| 2023 | IPV | acima de 10 até 10,05 | 26 |
+| 2024 | IAA | acima de 10 até 10,05 | 122 |
+| **Total** | | | **148** |
+
+A segunda consulta da auditoria 02f, que procura **equivalentes numéricos de 75 somente nas duas colunas investigadas**, não retornou linhas. Portanto, os 148 casos não são a sentinela 75 naqueles campos. Isso **não refuta** sentinelas 75 em outras colunas ou outras versões de fonte. A auditoria anterior menciona valores 75 de outra análise que devem ser verificados na base oficial corrente.
+
+**Decisão provisória:** manter os valores originais na Silver e o status `fora_escala`. O fato de estarem próximos de 10 sugere investigar arredondamentos ou fórmulas, mas não autoriza truncar para 10 nem arredondar sem validar a metodologia PEDE. A comparação para sensibilidade deve usar dois cenários: (1) estrito, excluindo valores maiores que 10; (2) *hipotético*, incluindo os valores no intervalo (10,10,05] como 10. Nenhuma mudança na Silver física antes do aceite.
+
+**Consulta seguinte:** [`sql/02g_impacto_tolerancia_indicadores.sql`](../../sql/02g_impacto_tolerancia_indicadores.sql). Contém duas consultas agregadas: extremos dos valores fora de escala e impacto da hipótese de tolerância sobre as médias de IPV 2023 e IAA 2024.
