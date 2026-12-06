@@ -1,6 +1,6 @@
 # Marco 3 — Contrato inicial da Silver (PEDE 2022–2025)
 
-**Status: mapeamento estrutural confirmado; regras de qualidade e significado de alguns campos ainda em validação.**
+**Status: Silver v1 criada em 05/12/2026; alguns mapeamentos de fase, auditorias e testes de qualidade ampliados ainda pendentes.**
 
 Fonte de registros: a única planilha oficial `BASE DE DADOS PEDE - DATATHON.xlsx` da FIAP, já ingerida na Bronze. As posições abaixo provêm do `manifest.json` gerado a partir das quatro abas. As colunas na Bronze são `c001`, `c002`, etc., para preservar cabeçalhos repetidos.
 
@@ -85,17 +85,36 @@ A comparação acima é **somente de escala e conversibilidade**; a comparabilid
 
 A distribuição da coluna `Fase` encontrou **8 categorias em 2022**, **9 em 2023**, **72 em 2024** e **88 em 2025**. Em 2025: `ALFA` = 73, os códigos com prefixo 9 somam **32** (`9A`, `9B`, `9H`, `9M`), os de prefixo 10 somam **14** (`10A`, `10M`) e `11A` soma **30**. Assim, **76 registros** utilizam prefixos 9/10/11 e não devem ser forçados para fases 1–8. Em 2024, o código isolado `9` representa **38 registros**, também pendentes de confirmação semântica.
 
-**Decisão provisória:** conservar `fase_original`, normalizar apenas ALFA/0 e códigos de 1 a 8, e sinalizar prefixos 9/10/11 como `fase_nao_mapeada` até obter interpretação metodológica. Não confundir prefixo de turma com fase pedagógica sem validação.
+**Decisão implementada na Silver v1:** preservar `fase_original`; normalizar `0`/`ALFA` e as fases explícitas de 2022–2023; **não atribuir fases pedagógicas aos códigos de turma de 2024–2025**, incluindo prefixos 1–8 e 9–11, sem evidência metodológica. Esses códigos têm `fase_status = codigo_sem_mapeamento`.
 
 ## Próximas decisões
 
-1. Validar quantidade e categorias de `Fase` em 2025 e a presença de identificadores duplicados.
+1. [x] Validar quantidade e categorias de `Fase` em 2025 e a presença de identificadores duplicados (concluído no perfilamento).
 2. Confirmar a definição do INDE corrente 2023 e eventual divergência com `INDE 23`.
 3. Definir a categoria de fase 9 e o tratamento de 2025 antes de padronizar séries.
-4. Testar normalizações e flags com dados sintéticos; só depois publicar `silver_aluno_ano`.
+4. [ ] Ampliar testes com dados sintéticos e validar as normalizações/flags já materializadas em `silver_aluno_ano`.
 
-## Primeira construção controlada (a executar)
+## Primeira construção controlada (executada em 05/12/2026)
 
-O notebook [`02b_construcao_silver.py`](../../notebooks/02b_construcao_silver.py) prepara uma tabela restrita `workspace.passos_magicos.silver_aluno_ano` por ano/aluno, com indicadores correntes, valores originais, estados de validade e rastreabilidade. Ele **não sobrescreve uma Silver existente**. Exclui nomes, datas de nascimento, escolas, recomendações e textos psicossociais. Conserva o RA apenas na tabela restrita para análises longitudinais futuras de 2022–2024, nunca juntando 2025 aos anos anteriores.
+O notebook [`02b_construcao_silver.py`](../../notebooks/02b_construcao_silver.py) criou uma tabela restrita `workspace.passos_magicos.silver_aluno_ano` por ano/aluno, com indicadores correntes, valores originais, estados de validade e rastreabilidade. Ele **não sobrescreve uma Silver existente**. Exclui nomes, datas de nascimento, escolas, recomendações e textos psicossociais. Conserva o RA apenas na tabela restrita para análises longitudinais futuras de 2022–2024, nunca juntando 2025 aos anos anteriores.
 
 Fases codificadas de 2024 e 2025 são mantidas no original e têm `fase_status = codigo_sem_mapeamento`, sem interpretações pedagógicas inventadas. Divergências longitudinais por idade/gênero/ingresso serão adicionadas em versão posterior, após auditoria da regra. A tabela de Silver não deve ser conectada diretamente ao Genie gerencial.
+
+## Evidência de execução da Silver v1 (05/12/2026)
+
+Saída agregada da execução no Databricks, compartilhada pelo operador (não é um registro de estudantes):
+
+```text
+Pré-validações aprovadas: 4.092 linhas, RAs únicos por ano e INDEs conferidos.
+2022: linhas=860 | INDE válido=860 | fases pendentes=0
+2023: linhas=1014 | INDE válido=931 | fases pendentes=0
+2024: linhas=1156 | INDE válido=1054 | fases pendentes=960
+2025: linhas=1062 | INDE válido=1062 | fases pendentes=989
+Silver criada. Manter acesso restrito; não expor dados individuais no Genie.
+```
+
+**Totais:** 4.092 registros Silver; 3.907 INDEs válidos; 185 sem INDE analítico; 1.949 linhas com fase codificada não mapeada (2024: 960; 2025: 989). A marcação de fase significa **ausência de interpretação pedagógica confirmada**, não que os registros sejam inválidos. As 196 linhas `ALFA` de 2024 e 73 linhas `ALFA` de 2025 estão mapeadas.
+
+**Controle de risco:** os RAs são exclusivos por ano e `dominio_ra` isola 2025 da série 2022–2024. Os nomes e detalhes psicossociais não foram copiados para a Silver v1, mas RA e indicadores continuam em nível de aluno; **não dar acesso gerencial/Genie diretamente a esta tabela**.
+
+**Próximo aceite:** reconciliação SQL de contagens e status da Silver, auditoria de qualidade de indicadores e investigação documental da semântica de fase, antes da modelagem Gold.

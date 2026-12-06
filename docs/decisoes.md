@@ -9,7 +9,8 @@
 | Séries | Comparar 2022–2025 apenas no agregado; trajetórias por RA em 2022–2024 após auditoria |
 | Qualidade | Preservar marcadores 75, INCLUIR, erros Excel e ausências sem convertê-los em zero |
 | Privacidade | Não versionar dados individuais ou arquivos exportados no GitHub |
-| Databricks | Bronze de quatro tabelas Delta **executada em 05/12/2026** no catálogo `workspace`, schema `passos_magicos`, com 4.092 registros conciliados; Silver e Gold ainda pendentes |
+| Databricks | Bronze e Silver v1 **executadas em 05/12/2026** no catálogo `workspace`, schema `passos_magicos`: 4.092 registros Silver, 3.907 INDEs válidos e 1.949 códigos de fase ainda sem mapeamento; Gold pendente |
+| Silver — fases | Códigos de turma de 2024–2025 (inclusive prefixos 1–8, 9–11) preservados em `fase_original` e marcados para confirmação semântica; 1.949 registros pendentes, não erros | 
 | Genie | Proibir perguntas de trajetória individual até 2025 sem chave confiável; validar ao menos cinco perguntas contra SQL |
 
 A planilha oficial deve ser tratada como a única fonte dos registros. Os demais relatórios são referências metodológicas.
