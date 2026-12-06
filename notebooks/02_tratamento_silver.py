@@ -121,3 +121,68 @@ for ano in TABELAS:
         print(f"  {str(item['fase_original'])!r}: {item['alunos']}")
 
 print("\nDiagnóstico concluído. Nenhuma tabela Silver foi gravada.")
+
+# COMMAND ----------
+
+# Diagnóstico complementar: escala numérica do INDE (sem dados individuais).
+# Número convertido não significa automaticamente valor válido na escala.
+print("\nVALIDAÇÃO DA ESCALA DO INDE (0 a 10)")
+
+for ano, config in TABELAS.items():
+    nome_tabela = f"`{CATALOGO}`.`{SCHEMA}`.`bronze_pede_{ano}`"
+    coluna = config["inde"]
+    notas = spark.table(nome_tabela).select(
+        F.expr(
+            f"try_cast(replace(trim(`{coluna}`), ',', '.') as double)"
+        ).alias("inde")
+    )
+
+    diagnostico = notas.agg(
+        F.count("*").alias("registros"),
+        F.sum(F.when(F.col("inde").between(0, 10), 1).otherwise(0)).alias("entre_0_e_10"),
+        F.sum(F.when(F.col("inde") < 0, 1).otherwise(0)).alias("abaixo_0"),
+        F.sum(F.when(F.col("inde") > 10, 1).otherwise(0)).alias("acima_10"),
+        F.sum(F.when(F.col("inde") == 75, 1).otherwise(0)).alias("marcador_75"),
+        F.min("inde").alias("minimo"),
+        F.max("inde").alias("maximo")
+    ).first().asDict()
+
+    print(
+        f"{ano}: na escala={diagnostico['entre_0_e_10']}; "
+        f"abaixo de 0={diagnostico['abaixo_0']}; "
+        f"acima de 10={diagnostico['acima_10']}; "
+        f"75={diagnostico['marcador_75']}; "
+        f"mínimo={diagnostico['minimo']}; "
+        f"máximo={diagnostico['maximo']}"
+    )
+
+# COMMAND ----------
+
+# Agrupa fases 2025 pelo prefixo, sem supor o significado dos códigos 9, 10 e 11.
+base_2025 = spark.table(
+    f"`{CATALOGO}`.`{SCHEMA}`.`bronze_pede_2025`"
+).select(
+    F.upper(F.trim(F.col("c002"))).alias("fase_original")
+)
+
+por_prefixo = (
+    base_2025.withColumn(
+        "prefixo",
+        F.when(F.col("fase_original") == "ALFA", F.lit("ALFA"))
+        .otherwise(F.regexp_extract("fase_original", r"^([0-9]+)", 1))
+    )
+    .withColumn(
+        "prefixo",
+        F.when(F.col("prefixo") == "", F.lit("NAO_CLASSIFICADO"))
+        .otherwise(F.col("prefixo"))
+    )
+    .groupBy("prefixo")
+    .agg(F.count("*").alias("registros"))
+    .orderBy(F.desc("registros"))
+)
+
+print("\nFASES 2025 — CONTAGEM AGREGADA POR PREFIXO")
+for linha in por_prefixo.collect():
+    print(f"{linha['prefixo']}: {linha['registros']} registros")
+
+print("\nDiagnóstico complementar concluído. Nenhuma tabela foi gravada.")

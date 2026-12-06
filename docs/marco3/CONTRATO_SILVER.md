@@ -61,6 +61,23 @@ Em 2023, `INDE 23` (c017) aparece também como histórico/repetição e **não**
 
 O notebook [`02_tratamento_silver.py`](../../notebooks/02_tratamento_silver.py) inicia com **perfilamento somente leitura**: contagens por ano, RAs nulos/duplicados, quantidade de INDE numérico e distribuição agregada dos códigos de fase. Não cria nenhuma tabela Silver até aprovadas as regras. Registros individuais não devem ser impressos nem armazenados no repositório.
 
+## Resultados do perfilamento executado em 05/12/2026
+
+Resultados agregados informados a partir da execução do notebook no Databricks:
+
+| Ano | Registros | RAs distintos | RAs ausentes | INDE numérico conversível | INDE com marcadores |
+|---|---:|---:|---:|---:|---:|
+| 2022 | 860 | 860 | 0 | 860 | 0 |
+| 2023 | 1.014 | 1.014 | 0 | 931 | 83 |
+| 2024 | 1.156 | 1.156 | 0 | 1.054 | 102 |
+| 2025 | 1.062 | 1.062 | 0 | 1.062 | 0 |
+
+Não houve RA duplicado em um mesmo ano. **INDE numérico conversível não significa INDE validado dentro da escala 0–10**; é necessário verificar mínimos, máximos e eventuais sentinelas numéricas.
+
+A distribuição da coluna `Fase` encontrou **8 categorias em 2022**, **9 em 2023**, **72 em 2024** e **88 em 2025**. Em 2025: `ALFA` = 73, os códigos com prefixo 9 somam **32** (`9A`, `9B`, `9H`, `9M`), os de prefixo 10 somam **14** (`10A`, `10M`) e `11A` soma **30**. Assim, **76 registros** utilizam prefixos 9/10/11 e não devem ser forçados para fases 1–8. Em 2024, o código isolado `9` representa **38 registros**, também pendentes de confirmação semântica.
+
+**Decisão provisória:** conservar `fase_original`, normalizar apenas ALFA/0 e códigos de 1 a 8, e sinalizar prefixos 9/10/11 como `fase_nao_mapeada` até obter interpretação metodológica. Não confundir prefixo de turma com fase pedagógica sem validação.
+
 ## Próximas decisões
 
 1. Validar quantidade e categorias de `Fase` em 2025 e a presença de identificadores duplicados.
