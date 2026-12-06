@@ -7,7 +7,7 @@
 | Chave e grão | (ra, ano) com namespace de RA isolado para 2025 |
 | RA 2025 | **Renumerado. Não cruzar individualmente com 2022–2024 por RA.** |
 | Variação de idade 2022–2024 | Diferença anual de 0 a +2 anos é plausível, sem ajuste automático; variações negativas ou maiores que +2 devem ser auditadas. |
-| Ano de ingresso | Deltas de +1/+2 anos podem sugerir reingresso, mas também correção cadastral. Investigar direção/magnitude e não inferir saída/retorno sem registros administrativos. |
+| Ano de ingresso | Auditoria 02j: 199 divergências entre 2023→2024; 189 deslocamentos para anos mais recentes (+1: 29, +2: 81, +3 ou mais: 79), 10 para mais antigos. Reingresso é hipótese não confirmada; testar concentração em ingresso 2024 com 02k. |
 | Séries | Comparar 2022–2025 apenas no agregado; trajetórias por RA em 2022–2024 após auditoria |
 | Qualidade | Preservar marcadores 75, INCLUIR, erros Excel e ausências sem convertê-los em zero |
 | Privacidade | Não versionar dados individuais ou arquivos exportados no GitHub |

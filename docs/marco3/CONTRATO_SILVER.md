@@ -388,3 +388,38 @@ As **199 divergências do ano de ingresso** entre 2023 e 2024 devem ser estratif
 Há **4 RAs presentes em 2022 e 2024, mas não em 2023**, pois 472 aparecem em ambos os anos extremos, enquanto 468 estão nos três. Trata-se de **candidatos a interrupção de observação na base**, não confirmação de evasão ou reingresso. Precisaríamos de datas de desligamento/retorno ou registros administrativos confiáveis para afirmar reingresso.
 
 A consulta [`02j_distribuicao_divergencias_longitudinais.sql`](../../sql/02j_distribuicao_divergencias_longitudinais.sql) foi refinada para apresentar diferenças de **exatamente 1 e 2 anos separadamente**, além das mudanças maiores. O projeto permanece na etapa de diagnóstico, sem alterações na Silver e sem qualquer junção individual de RA de 2025.
+
+## Auditoria 02j — resultados e interpretação (06/12/2026)
+
+Resultados agregados das duas consultas do `02j_distribuicao_divergencias_longitudinais.sql`, executadas no Databricks e compartilhadas como imagens:
+
+**Variação de idade em pares consecutivos**
+
+| Delta de idade | 2022→2023 (600 pares) | 2023→2024 (765 pares) |
+|---|---:|---:|
+| 0 ano | 105 | 0 |
+| +1 ano | 492 | 744 |
+| +2 anos | 0 | 20 |
+| Negativo | 2 | 0 |
+| Maior que +2 | 1 | 1 |
+| **Total** | **600** | **765** |
+
+**1.361 de 1.365 pares (99,7%)** têm delta de idade entre 0 e +2 anos, considerados plausíveis à luz de datas de preenchimento possivelmente diferentes. Os outros quatro pares permanecem com flag de revisão. Plausibilidade etária não garante vínculo pessoal válido em todos os registros.
+
+**Variação no ano declarado de ingresso (2023→2024)**
+
+| Delta do ano de ingresso | Pares |
+|---|---:|
+| Sem mudança | 566 |
+| Mais recente em 1 ano (+1) | 29 |
+| Mais recente em 2 anos (+2) | 81 |
+| Mais recente em 3 anos ou mais (+3+) | 79 |
+| Mais antigo em 1 ano (-1) | 2 |
+| Mais antigo em 2 anos (-2) | 8 |
+| **Total** | **765** |
+
+Há **199 pares com ingresso divergente (26,0% dos 765)**: 189/199 (**95%**) deslocados para anos mais recentes; 110 com +1 ou +2 anos e 79 com +3 anos ou mais. Apenas 10 pares tiveram deslocamento para anos mais antigos. A predominância de mudanças positivas sugere possível atualização/recadastramento, redefinição de campo ou reingresso, mas **não permite provar reingresso** sem dados administrativos de saída/retorno. A auditoria 2022→2023 não encontrou divergências de ingresso nos 600 pares, tornando a concentração em 2024 merecedora de análise específica.
+
+**Decisão de qualidade:** conservar valores originais dos três anos; não alterar automaticamente o ano de ingresso em nenhum par; não eliminar alunos por divergência cadastral. A coorte longitudinal pode continuar em caráter exploratório, com flag para registros de ingresso divergente. Não cruzar individualmente os RAs de 2025.
+
+**Próxima verificação:** consulta [`sql/02k_diagnostico_ano_ingresso_2024.sql`](../../sql/02k_diagnostico_ano_ingresso_2024.sql), que verifica para qual período o ano de ingresso foi alterado em 2024 sem imprimir RAs. O objetivo é avaliar concentração no novo ano de referência e diferenciar hipótese de recadastro versus reingresso, sem atribuir causa não comprovada.
