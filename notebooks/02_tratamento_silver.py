@@ -116,8 +116,8 @@ for ano in TABELAS:
         .collect()
     )
 
-    print(f"\\nFases encontradas em {ano} ({len(distribuicao)} categorias):")
+    print(f"\nFases encontradas em {ano} ({len(distribuicao)} categorias):")
     for item in distribuicao:
         print(f"  {str(item['fase_original'])!r}: {item['alunos']}")
 
-print("\\nDiagnóstico concluído. Nenhuma tabela Silver foi gravada.")
+print("\nDiagnóstico concluído. Nenhuma tabela Silver foi gravada.")
