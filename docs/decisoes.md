@@ -6,6 +6,8 @@
 | Quantidade esperada | 860 / 1.014 / 1.156 / 1.062 registros e 42 / 48 / 50 / 51 colunas |
 | Chave e grão | (ra, ano) com namespace de RA isolado para 2025 |
 | RA 2025 | **Renumerado. Não cruzar individualmente com 2022–2024 por RA.** |
+| Variação de idade 2022–2024 | Diferença anual de 0 a +2 anos é plausível, sem ajuste automático; variações negativas ou maiores que +2 devem ser auditadas. |
+| Ano de ingresso | Deltas de +1/+2 anos podem sugerir reingresso, mas também correção cadastral. Investigar direção/magnitude e não inferir saída/retorno sem registros administrativos. |
 | Séries | Comparar 2022–2025 apenas no agregado; trajetórias por RA em 2022–2024 após auditoria |
 | Qualidade | Preservar marcadores 75, INCLUIR, erros Excel e ausências sem convertê-los em zero |
 | Privacidade | Não versionar dados individuais ou arquivos exportados no GitHub |

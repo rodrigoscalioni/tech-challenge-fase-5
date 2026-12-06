@@ -378,3 +378,13 @@ A interseção de 2022 e 2024 contém **4 estudantes que não aparecem em 2023**
 **Governança:** preservar RAs e valores brutos, sem descarte automático. 2025 nunca participa de joins individuais por RA, devido à renumeração. Na Gold, permitir trajetórias 2022–2024 somente com documentação de universo, critérios de acompanhamento e flags de qualidade; não afirmar causalidade. Conferir os 199 pares antes de consolidar coortes.
 
 **Próximo teste:** [`sql/02j_distribuicao_divergencias_longitudinais.sql`](../../sql/02j_distribuicao_divergencias_longitudinais.sql), com distribuição agregada das diferenças de ano de ingresso 2023–2024 e dos saltos de idade em pares consecutivos. Nenhuma escrita de dados.
+
+## Hipóteses ajustadas para a auditoria 02j (06/12/2026)
+
+Conforme discussão do projeto, o critério de **plausibilidade da variação de idade** entre pares consecutivos é de **0 a +2 anos, inclusive**. Por haver datas de referência potencialmente diferentes, valores 0, +1 e +2 não causam exclusão automática. Diferenças negativas ou maiores que +2 recebem flag de investigação — não são prova isolada de troca de identidade. A auditoria 02i já havia encontrado 3 pares atípicos em 2022–2023 e 1 em 2023–2024.
+
+As **199 divergências do ano de ingresso** entre 2023 e 2024 devem ser estratificadas por alteração de -1, -2, +1, +2 e magnitudes maiores. Mudanças positivas pequenas **podem** refletir reingresso, mas também correção ou atualização cadastral, definição do campo ou erro de preenchimento. Apenas o ano de ingresso não informa saída e retorno do aluno; portanto **não criar automaticamente flag de reingresso comprovado**.
+
+Há **4 RAs presentes em 2022 e 2024, mas não em 2023**, pois 472 aparecem em ambos os anos extremos, enquanto 468 estão nos três. Trata-se de **candidatos a interrupção de observação na base**, não confirmação de evasão ou reingresso. Precisaríamos de datas de desligamento/retorno ou registros administrativos confiáveis para afirmar reingresso.
+
+A consulta [`02j_distribuicao_divergencias_longitudinais.sql`](../../sql/02j_distribuicao_divergencias_longitudinais.sql) foi refinada para apresentar diferenças de **exatamente 1 e 2 anos separadamente**, além das mudanças maiores. O projeto permanece na etapa de diagnóstico, sem alterações na Silver e sem qualquer junção individual de RA de 2025.
