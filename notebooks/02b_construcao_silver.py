@@ -149,7 +149,14 @@ print("Pré-validações aprovadas: 4.092 linhas, RAs únicos por ano e INDEs co
 # Não substitui uma tabela Silver preexistente.
 if spark.catalog.tableExists(DESTINO):
     raise RuntimeError("A tabela Silver já existe; nenhuma gravação realizada.")
-silver.write.format("delta").mode("errorifexists").saveAsTable(DESTINO)
+# Serverless (Spark Connect) não suporta o modo errorifexists em DataFrameWriter.
+# CREATE TABLE sem IF NOT EXISTS falha se a tabela já existir e não a sobrescreve.
+silver.createOrReplaceTempView("silver_preparada")
+spark.sql(f"""
+    CREATE TABLE {DESTINO}
+    USING DELTA
+    AS SELECT * FROM silver_preparada
+""")
 
 # Mostrar apenas contagens agregadas, nunca dados individuais.
 for r in (spark.table(DESTINO).groupBy("ano")
