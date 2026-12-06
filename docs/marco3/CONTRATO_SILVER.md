@@ -210,3 +210,19 @@ Fonte para os grupos e percentuais arredondados da ONG: [Indicadores de Impacto 
 
 **Decisão de próxima versão:** mapear separadamente ALFA e prefixos numéricos de 1 a 9 em 2024 e de 1 a 11 em 2025, preservando `fase_original` e `turma_original` e mantendo flag de origem/metodologia. Não reutilizar a Silver v1 por sobrescrita; testar a visão `silver_aluno_ano_fases_v2` antes de usá-la na Gold.
 
+
+## Resultado da execução da visão de fases v2 (06/12/2026)
+
+Resultado independente no SQL Editor sobre `workspace.passos_magicos.silver_aluno_ano_fases_v2`:
+
+| Ano | Total | Mapeados com evidência | Códigos a revisar |
+|---|---:|---:|---:|
+| 2022 | 860 | 860 | 0 |
+| 2023 | 1.014 | 1.014 | 0 |
+| 2024 | 1.156 | 1.156 | 0 |
+| 2025 | 1.062 | 1.062 | 0 |
+| **Total** | **4.092** | **4.092** | **0** |
+
+**Status técnico:** a visão de mapeamento v2 foi criada e reconciliada com 4.092 registros. A Silver física v1 continua preservada. Os 1.949 códigos de 2024–2025 antes pendentes agora têm um nível derivado documentado. **Status semântico:** o mapeamento é sustentado por correspondência agregada a relatórios, mas não substitui uma validação contratual linha a linha; a diferença de dois estudantes de 2024 permanece registrada.
+
+**Próxima etapa:** auditar cobertura e status dos demais indicadores originais, preservando os dados sensíveis da Bronze e evitando expor `silver_aluno_ano` ou `silver_aluno_ano_fases_v2` diretamente ao Genie. Consulta em [`sql/02d_auditoria_indicadores_silver.sql`](../../sql/02d_auditoria_indicadores_silver.sql). A Gold só deve usar campos aprovados e agregados com denominadores explícitos.

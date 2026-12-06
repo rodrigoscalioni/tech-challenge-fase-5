@@ -9,3 +9,5 @@
 Documentação: [Marco 2](../docs/MARCO2_INGESTAO_BRONZE.md) e [contrato inicial da Silver](../docs/marco3/CONTRATO_SILVER.md).
 
 Os notebooks do repositório devem continuar sendo a referência de código para o Databricks. Nunca enviar dados de alunos, resultados individuais ou manifest restrito ao GitHub.
+
+Diagnóstico dos demais indicadores da Silver: [`sql/02d_auditoria_indicadores_silver.sql`](../sql/02d_auditoria_indicadores_silver.sql) (consulta de leitura agregada). Mapeamento de fases v2 criado e validado no SQL Editor em 06/12/2026; Silver física v1 inalterada.
