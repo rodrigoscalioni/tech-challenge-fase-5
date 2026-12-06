@@ -169,4 +169,26 @@ O [Relatório de Atividades 2024 da Passos Mágicos](https://passosmagicos.org.b
 
 A coincidência das contagens fortalece a hipótese de que o código isolado `9` de 2024 corresponda à Fase 9. **Ainda não alterar a transformação** sem comparar também os totais dos demais prefixos de 2024 com o quadro oficial e investigar as divergências de escopo/contagens entre relatório e base PEDE. Não extrapolar essa hipótese para prefixos 9, 10 e 11 de 2025 automaticamente.
 
-Próxima consulta de validação: agregar `fase_original` de 2024 por `ALFA` ou prefixo numérico, comparar os resultados ao quadro do relatório e registrar exceções.
+### Confronto completo com o relatório oficial — 06/12/2026
+
+Conferência da tabela **Alunos e turmas por fase**, página 15 do Relatório de Atividades 2024, com o resultado SQL da base PEDE (total de 1.156):
+
+| Fase | PEDE2024 | Relatório 2024 | Diferença |
+|---|---:|---:|---:|
+| ALFA | 196 | 196 | 0 |
+| 1 | 185 | 185 | 0 |
+| 2 | 185 | 185 | 0 |
+| 3 | 211 | 211 | 0 |
+| 4 | 115 | 114 | +1 |
+| 5 | 100 | 100 | 0 |
+| 6 | 25 | 24 | +1 |
+| 7 | 37 | 37 | 0 |
+| 8 | 64 | 64 | 0 |
+| 9 | 38 | 38 | 0 |
+| **Total** | **1.156** | **1.154** | **+2** |
+
+**Conclusão:** correspondência exata em 8 dos 10 grupos e diferenças de um registro nos grupos 4 e 6. A evidência sustenta fortemente interpretar, em **2024**, o prefixo do código de turma como número da fase, inclusive **Fase 9**. Duas observações adicionais no PEDE devem permanecer explicitamente registradas; não remover nem corrigir sem explicação. A descrição narrativa do PAC no mesmo relatório menciona oito fases e alfabetização, embora a própria tabela inclua Fase 9 — usar a tabela quantitativa ao documentar essa correspondência.
+
+**Decisão para próxima versão:** criar um campo derivado `fase_proposta` de 2024, auditável e distinto de `fase_original`, conservando marcação de validação baseada no relatório oficial. Evitar reconstruir ou sobrescrever a Silver v1 sem migração/testes.
+
+**2025 permanece em análise independente.** O [portal de indicadores de 2025](https://passosmagicos.org.br/impacto-e-transparencia/) menciona explicitamente fases 8 a 10 e fase 11, tornando os códigos 10/11 plausíveis como fases reais, mas isso não valida automaticamente o mapeamento por prefixo na base PEDE2025, cujo universo (1.062) é diferente dos 1.350 aprendizes informados no portal. Próxima comparação: agrupar dados de 2025 em ALFA, 1–3, 4–7, 8–10 e 11 e confrontar com o perfil público apenas de forma agregada, reconhecendo a diferença de população.
