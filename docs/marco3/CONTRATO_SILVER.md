@@ -1,0 +1,69 @@
+# Marco 3 — Contrato inicial da Silver (PEDE 2022–2025)
+
+**Status: mapeamento estrutural confirmado; regras de qualidade e significado de alguns campos ainda em validação.**
+
+Fonte de registros: a única planilha oficial `BASE DE DADOS PEDE - DATATHON.xlsx` da FIAP, já ingerida na Bronze. As posições abaixo provêm do `manifest.json` gerado a partir das quatro abas. As colunas na Bronze são `c001`, `c002`, etc., para preservar cabeçalhos repetidos.
+
+## Correspondência dos campos correntes
+
+| Campo Silver proposto | PEDE2022 | PEDE2023 | PEDE2024 | PEDE2025 |
+|---|---|---|---|---|
+| `ra` | c001 | c001 | c001 | c001 |
+| `fase_original` | c002 | c002 | c002 | c002 |
+| `turma_original` | c003 | c005 | c005 | c005 |
+| `idade` | c006 | c008 | c008 | c008 |
+| `genero_original` | c007 | c009 | c009 | c009 |
+| `ano_ingresso_reportado` | c008 | c010 | c010 | c010 |
+| `pedra_original` | c012 (Pedra 22) | c004 (Pedra 2023) | c004 (Pedra 2024) | c004 (Pedra 2025) |
+| `inde_original` | c013 (INDE 22) | c003 (INDE 2023) | c003 (INDE 2024) | c003 (INDE 2025) |
+| `iaa_original` | c026 | c030 | c030 | c032 |
+| `ieg_original` | c027 | c031 | c031 | c033 |
+| `ips_original` | c028 | c032 | c032 | c034 |
+| `ipp_original` | **não existe** | c033 | c033 | c035 |
+| `ida_original` | c030 | c035 | c035 | c037 |
+| `nota_matematica_original` | c031 | c036 | c036 | c038 |
+| `nota_portugues_original` | c032 | c037 | c037 | c039 |
+| `nota_ingles_original` | c033 | c038 | c038 | c040 |
+| `atingiu_pv_original` | c035 | c040 | c040 | c042 |
+| `ipv_original` | c036 | c041 | c041 | c043 |
+| `ian_original` | c037 | c042 | c042 | c044 |
+| `fase_ideal_original` | c038 | c043 | c043 | c045 |
+| `defasagem_original` | c039 | c044 | c044 | c046 |
+
+Em 2023, `INDE 23` (c017) aparece também como histórico/repetição e **não** substitui o indicador corrente `INDE 2023` (c003), pendente de eventual comparação controlada. Em 2024/2025, campos `INDE 22`, `INDE 23`, `INDE 24` e pedras históricas **não** serão usados como avaliações correntes dos respectivos anos.
+
+## Campos restritos e duplicados
+
+- Nome: c004 em 2022; c006 em 2023–2025. Data/ano de nascimento: c005 em 2022; c007 em 2023–2025. Não disponibilizar nomes e datas de nascimento na Silver gerencial/Gold/Genie; não assumir que `Nome` de 2025 é anonimizado sem confirmação.
+- Instituição de ensino (c009 em 2022, c011 nos demais), `Escola` (c048 em 2024, c050 em 2025), recomendações de psicologia, identificações de avaliadores e textos livres: preservar na Bronze restrita, não disponibilizar diretamente ao Genie.
+- Cabeçalho duplicado em 2023: `Destaque IPV` nas posições **c047 e c048**. Preservar separadamente, sem colapsar.
+- Cabeçalho duplicado em 2024: `Ativo/ Inativo` nas posições **c049 e c050**. Preservar separadamente, sem escolher arbitrariamente.
+- `Ativo/ Inativo` em 2025 aparece como c051. A semântica e compatibilidade entre os anos dependem de inspeção adicional.
+- `IPP` é estruturalmente indisponível em 2022; ausência não equivale a zero.
+
+## Chave e limites temporais
+
+- Silver de granularidade aluno-ano. O identificador de domínio é `historico_2022_2024` para 2022–2024 e `2025` para 2025.
+- `RA-X` em 2025 **não é** o mesmo aluno que `RA-X` de 2022–2024. Nunca realizar join individual entre domínios por RA.
+- Acompanhamento individual 2022–2024 ainda sujeito a auditoria de idade, gênero e ano de ingresso. Comparações 2025 × histórico apenas em nível agregado e com ressalvas de composição.
+- Verificar RA não nulo e unicidade dentro de cada ano antes da gravação da Silver.
+
+## Regras candidatas de qualidade (não executar às cegas)
+
+- Manter valor original e criar valor analítico separado para indicadores. `#N/A`, `#DIV/0!`, `INCLUIR`, texto vazio e o marcador `75` não são notas válidas no domínio 0–10; registrar motivo da invalidez. Não transformar 75 em 7,5.
+- Valores ligeiramente superiores a 10 permanecem rastreáveis e recebem flag, pendentes de definição metodológica; não arredondar silenciosamente.
+- Preservar sinal de `defasagem`; negativo significa defasado. Preservar pedra original; padronizar `Agata` para `Ágata` sem recalcular conceito.
+- Observar categorias reais de `Fase` antes de mapear 2025. Código 9 de 2024 não significa automaticamente Fase 8.
+- Criar flags para valores ausentes, fora de escala, fase desconhecida e inconsistência longitudinal 2022–2024. Não fazer imputação automática.
+- `Atingiu PV` (evento) e `IPV` (indicador numérico) são diferentes.
+
+## Primeiro diagnóstico (sem escrita)
+
+O notebook [`02_tratamento_silver.py`](../../notebooks/02_tratamento_silver.py) inicia com **perfilamento somente leitura**: contagens por ano, RAs nulos/duplicados, quantidade de INDE numérico e distribuição agregada dos códigos de fase. Não cria nenhuma tabela Silver até aprovadas as regras. Registros individuais não devem ser impressos nem armazenados no repositório.
+
+## Próximas decisões
+
+1. Validar quantidade e categorias de `Fase` em 2025 e a presença de identificadores duplicados.
+2. Confirmar a definição do INDE corrente 2023 e eventual divergência com `INDE 23`.
+3. Definir a categoria de fase 9 e o tratamento de 2025 antes de padronizar séries.
+4. Testar normalizações e flags com dados sintéticos; só depois publicar `silver_aluno_ano`.
