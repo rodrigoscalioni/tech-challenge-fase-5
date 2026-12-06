@@ -136,3 +136,16 @@ Fonte da evidência: retorno da consulta SQL compartilhado durante a execução;
 ### Próxima investigação — fase versus turma
 
 Antes de mapear 2024 e 2025, comparar agregadamente os campos `fase_original` e `turma_original` na Silver. Mesmo quando forem iguais, isto não prova o nível acadêmico representado pelo prefixo numérico. Somente após esclarecer essa semântica avançar para os indicadores por fase na Gold.
+
+## Verificação Fase × Turma — SQL independente (05/12/2026)
+
+Resultado da consulta agregada executada sobre `workspace.passos_magicos.silver_aluno_ano`:
+
+| Ano | Total | Fase = Turma | Fase diferente de Turma | Sem comparação |
+|---|---:|---:|---:|---:|
+| 2024 | 1.156 | 960 | 196 | 0 |
+| 2025 | 1.062 | 989 | 73 | 0 |
+
+As quantidades de divergências coincidem numericamente com a quantidade de registros `ALFA` por ano (196 e 73), mas a consulta executada **não cruzou explicitamente** a divergência com `ALFA`. Precisamos confirmar esse cruzamento em um teste específico.
+
+A igualdade `Fase = Turma` em grande parte das linhas indica reutilização do código entre os dois campos, **não demonstra que o prefixo de cada código corresponde a uma fase pedagógica**. Permanecem 1.949 registros com código de fase ainda não mapeado na Silver. Não substituir os valores originais, nem aplicar mapeamento de prefixos 9, 10 ou 11 até validar a semântica em documentos oficiais.
