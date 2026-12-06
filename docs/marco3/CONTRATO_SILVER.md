@@ -310,3 +310,20 @@ Resultado agregado da segunda consulta SQL `sql/02g_impacto_tolerancia_indicador
 **Leitura:** a maior parte da mudança da média vem da **inclusão de 26/122 valores antes excluídos**, e não do ajuste de centésimos acima de 10 para 10. A diferença de ~0,191 ponto em IAA 2024 é relevante o suficiente para documentar no dashboard/denominadores. Este resultado demonstra impacto de um **cenário hipotético** e não aprova automaticamente mudar a Silver.
 
 **Ainda pendente:** primeira saída do 02g, com menores/maiores valores e distribuição das extrapolações, necessária para definir limiar de tolerância e validar que todos os candidatos estão suficientemente próximos do teto. Não alterar a tabela física Silver, nem substituí-la sem testes. Se a regra for aprovada, criar indicador analítico derivado e flag de ajuste, mantendo valor original e ambos os cenários auditáveis.
+
+## Decisão após a auditoria 02g — teto conservador e auditável (06/12/2026)
+
+A primeira consulta `02g_impacto_tolerancia_indicadores.sql` confirmou que todos os valores fora da escala selecionados têm **exatamente um mesmo valor por indicador/ano**:
+
+| Ano | Indicador | Registros | Mínimo | Máximo | Excesso médio sobre 10 |
+|---|---|---:|---:|---:|---:|
+| 2023 | IPV | 26 | 10,01 | 10,01 | 0,01 |
+| 2024 | IAA | 122 | 10,002 | 10,002 | 0,002 |
+
+Nenhum outro valor fora de escala foi identificado pela auditoria 02e. A distribuição por faixas não registrou casos entre 10,01 e 10,05. A segunda consulta 02g já havia medido a mudança das médias: IPV 2023 de 7,971390 para 8,027620 (**+0,056230**); IAA 2024 de 8,352651 para 8,543331 (**+0,190680**) ao reincluir 26/122 registros. O aumento decorre principalmente da reinclusão de notas altas, não dos centésimos cortados.
+
+**Regra analítica aprovada para implementação controlada:** para valores dos indicadores IPV (2023) e IAA (2024) com `fora_escala` estritamente acima de 10 e **até 10,01 inclusive**, utilizar `10` como valor analítico derivado. O limite de tolerância é uma decisão deste projeto, **não** uma correção oficial da ONG. Usar conversão `DECIMAL(18,6)` ao comparar para evitar artefatos de ponto flutuante; jamais aplicar a notas de disciplinas ou a outros indicadores/anos automaticamente.
+
+Requisitos de governança: manter intactos `ipv_original`/`iaa_original`, `ipv`/`iaa` e `ipv_status`/`iaa_status` da Silver v1; acrescentar `ipv_analitico_v3`, `iaa_analitico_v3`, flags e estados de ajuste numa **visão separada e restrita**, `silver_aluno_ano_indicadores_v3`. Ver [`sql/02h_teto_tolerancia_indicadores.sql`](../../sql/02h_teto_tolerancia_indicadores.sql). Esse arquivo foi preparado e **ainda precisa ser executado/validado no Databricks**. Não expor uma visão com RA e indicadores individuais diretamente ao Genie; criar agregações Gold com contagem de válidos e de ajustes.
+
+Monitorar variações na fonte futura: valores acima de 10,01 não são aceitos; valores fora da escala em outros indicadores permanecem inválidos até revisão específica. Preservar comparabilidade dos cenários estrito e ajustado.
