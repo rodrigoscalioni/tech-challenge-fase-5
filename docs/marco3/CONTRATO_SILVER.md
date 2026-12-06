@@ -118,3 +118,21 @@ Silver criada. Manter acesso restrito; não expor dados individuais no Genie.
 **Controle de risco:** os RAs são exclusivos por ano e `dominio_ra` isola 2025 da série 2022–2024. Os nomes e detalhes psicossociais não foram copiados para a Silver v1, mas RA e indicadores continuam em nível de aluno; **não dar acesso gerencial/Genie diretamente a esta tabela**.
 
 **Próximo aceite:** reconciliação SQL de contagens e status da Silver, auditoria de qualidade de indicadores e investigação documental da semântica de fase, antes da modelagem Gold.
+
+## Reconciliação independente por SQL (05/12/2026)
+
+Consulta agregada executada no SQL Editor sobre `workspace.passos_magicos.silver_aluno_ano`, posteriormente à criação da tabela, confirmou:
+
+| Ano | Registros | RAs distintos | INDE válido | INDE inválido | Fases pendentes |
+|---|---:|---:|---:|---:|---:|
+| 2022 | 860 | 860 | 860 | 0 | 0 |
+| 2023 | 1.014 | 1.014 | 931 | 83 | 0 |
+| 2024 | 1.156 | 1.156 | 1.054 | 102 | 960 |
+| 2025 | 1.062 | 1.062 | 1.062 | 0 | 989 |
+| **Total** | **4.092** | — | **3.907** | **185** | **1.949** |
+
+Fonte da evidência: retorno da consulta SQL compartilhado durante a execução; não foram compartilhados registros individuais. A verificação reconcilia **contagens e classificação de INDE**, mas não comprova por si só o significado pedagógico de fases codificadas nem a validade dos demais indicadores.
+
+### Próxima investigação — fase versus turma
+
+Antes de mapear 2024 e 2025, comparar agregadamente os campos `fase_original` e `turma_original` na Silver. Mesmo quando forem iguais, isto não prova o nível acadêmico representado pelo prefixo numérico. Somente após esclarecer essa semântica avançar para os indicadores por fase na Gold.
