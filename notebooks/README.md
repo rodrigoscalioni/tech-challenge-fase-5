@@ -15,3 +15,5 @@ Diagnóstico dos demais indicadores da Silver: [`sql/02d_auditoria_indicadores_s
 Auditoria 02d executada em 06/12/2026, com os resultados resumidos no [contrato Silver](../docs/marco3/CONTRATO_SILVER.md). Próximo diagnóstico: [`sql/02e_detalhamento_status_indicadores.sql`](../sql/02e_detalhamento_status_indicadores.sql), somente leitura e com saída agregada.
 
 Tolerância auditável de teto de escala (a executar): [`sql/02h_teto_tolerancia_indicadores.sql`](../sql/02h_teto_tolerancia_indicadores.sql). Cria uma VIEW restrita, preserva Silver v1 e view de fases v2, e verifica contagens agregadas.
+
+Auditoria 02h executada em 06/12/2026: visão restrita Silver v3 criada e conciliada; primeira auditoria de vínculo 2022–2024 em [\`02i_auditoria_longitudinal.sql\`](../sql/02i_auditoria_longitudinal.sql), somente leitura.

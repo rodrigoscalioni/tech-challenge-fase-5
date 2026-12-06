@@ -327,3 +327,23 @@ Nenhum outro valor fora de escala foi identificado pela auditoria 02e. A distrib
 Requisitos de governança: manter intactos `ipv_original`/`iaa_original`, `ipv`/`iaa` e `ipv_status`/`iaa_status` da Silver v1; acrescentar `ipv_analitico_v3`, `iaa_analitico_v3`, flags e estados de ajuste numa **visão separada e restrita**, `silver_aluno_ano_indicadores_v3`. Ver [`sql/02h_teto_tolerancia_indicadores.sql`](../../sql/02h_teto_tolerancia_indicadores.sql). Esse arquivo foi preparado e **ainda precisa ser executado/validado no Databricks**. Não expor uma visão com RA e indicadores individuais diretamente ao Genie; criar agregações Gold com contagem de válidos e de ajustes.
 
 Monitorar variações na fonte futura: valores acima de 10,01 não são aceitos; valores fora da escala em outros indicadores permanecem inválidos até revisão específica. Preservar comparabilidade dos cenários estrito e ajustado.
+
+## Evidência da execução 02h — Silver v3 (06/12/2026)
+
+**Fonte da evidência:** duas saídas do SQL Editor do Databricks, compartilhadas pelo usuário; somente agregados. A primeira instrução retornou `OK` (criação da View). A segunda confirmou:
+
+| Ano | Registros | IPV ajustados | IAA ajustados | IPV válidos com tolerância | IAA válidos com tolerância |
+|---|---:|---:|---:|---:|---:|
+| 2022 | 860 | 0 | 0 | 860 | 860 |
+| 2023 | 1.014 | 26 | 0 | 938 | 951 |
+| 2024 | 1.156 | 0 | 122 | 1.054 | 1.054 |
+| 2025 | 1.062 | 0 | 0 | 1.062 | 1.062 |
+| **Total** | **4.092** | **26** | **122** | — | — |
+
+A View restrita `workspace.passos_magicos.silver_aluno_ano_indicadores_v3` foi criada e os 148 ajustes ficaram limitados aos dois indicadores/anos previstos. A consulta manteve as 4.092 observações, e nenhuma tabela Bronze ou Silver foi regravada. Os valores originais e estados estritos continuam disponíveis na Silver física.
+
+A tolerância de 0,01 é uma política analítica do projeto, não alteração oficial de notas pela ONG. Para a Gold usar preferencialmente `ipv_analitico_v3` e `iaa_analitico_v3`, publicando o denominador de observações válidas e a contagem dos ajustes, com acesso a detalhes individuais restrito.
+
+### Próxima auditoria — vínculos 2022–2024
+
+Executar [`sql/02i_auditoria_longitudinal.sql`](../../sql/02i_auditoria_longitudinal.sql), **somente leitura**. Confere sobreposições de RA, inconsistências declaradas de gênero e de ano de ingresso, e variação de idade entre anos. Os RAs de 2025 são expressamente excluídos; não existe vínculo individual confiável com anos anteriores. Resultados da auditoria devem permanecer agregados no GitHub.
