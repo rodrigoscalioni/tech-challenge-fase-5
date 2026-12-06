@@ -347,3 +347,34 @@ A tolerância de 0,01 é uma política analítica do projeto, não alteração o
 ### Próxima auditoria — vínculos 2022–2024
 
 Executar [`sql/02i_auditoria_longitudinal.sql`](../../sql/02i_auditoria_longitudinal.sql), **somente leitura**. Confere sobreposições de RA, inconsistências declaradas de gênero e de ano de ingresso, e variação de idade entre anos. Os RAs de 2025 são expressamente excluídos; não existe vínculo individual confiável com anos anteriores. Resultados da auditoria devem permanecer agregados no GitHub.
+
+## Auditoria 02i — vínculos longitudinais (06/12/2026)
+
+Resultados agregados da consulta `sql/02i_auditoria_longitudinal.sql` compartilhados pelo usuário. O primeiro resultado foi apresentado em screenshot; o segundo, em CSV exportado do SQL Editor, sem RA ou dados individuais.
+
+**Interseções distintas de RA no domínio `historico_2022_2024`:**
+- 2022 ∩ 2023: **600**
+- 2023 ∩ 2024: **765**
+- 2022 ∩ 2024: **472**
+- 2022 ∩ 2023 ∩ 2024: **468**
+
+A interseção de 2022 e 2024 contém **4 estudantes que não aparecem em 2023** (472 menos 468). Esses resultados são pares de RAs, e não demonstram por si sós consistência cadastral perfeita.
+
+**Auditoria de pares consecutivos:**
+
+| Auditoria | 2022 → 2023 | 2023 → 2024 |
+|---|---:|---:|
+| RAs em comum | 600 | 765 |
+| Pares com idade disponível | 600 | 765 |
+| Variação de idade diferente de +1 | 108 | 21 |
+| Variação de idade menor que 0 ou maior que +2 | 3 | 1 |
+| Pares com gênero informado | 600 | 765 |
+| Gênero declarado divergente | 12 | 0 |
+| Pares com ano de ingresso informado | 600 | 765 |
+| Ano de ingresso divergente | 0 | **199** |
+
+**Principal achado:** 199/765 (**26,0%**) dos pares 2023→2024 têm divergência no ano de ingresso, enquanto 2022→2023 tem zero. Investigar se é atualização de cadastro, mudança de definição, valores deslocados de coluna ou inconsistência; não corrigir por suposição. O fato de 108 idades não variarem em exatamente +1 entre 2022 e 2023 pode refletir datas de extração/avaliação diferentes; somente saltos negativos ou acima de +2 foram isolados como atípicos neste primeiro controle. As 12 divergências de gênero declarado podem decorrer de alterações do registro ou de problemas cadastrais; não atribuir causa sem evidência e não expor dados individuais.
+
+**Governança:** preservar RAs e valores brutos, sem descarte automático. 2025 nunca participa de joins individuais por RA, devido à renumeração. Na Gold, permitir trajetórias 2022–2024 somente com documentação de universo, critérios de acompanhamento e flags de qualidade; não afirmar causalidade. Conferir os 199 pares antes de consolidar coortes.
+
+**Próximo teste:** [`sql/02j_distribuicao_divergencias_longitudinais.sql`](../../sql/02j_distribuicao_divergencias_longitudinais.sql), com distribuição agregada das diferenças de ano de ingresso 2023–2024 e dos saltos de idade em pares consecutivos. Nenhuma escrita de dados.
