@@ -11,7 +11,7 @@
 | Séries | Comparar 2022–2025 apenas no agregado; trajetórias por RA em 2022–2024 após auditoria |
 | Qualidade | Preservar marcadores 75, INCLUIR, erros Excel e ausências sem convertê-los em zero |
 | Privacidade | Não versionar dados individuais ou arquivos exportados no GitHub |
-| Databricks | Bronze (4.092), Silver v1 (4.092), visão fases v2 (4.092 mapeamentos) e indicadores v3 (148 ajustes) executadas; Gold anual 03a executada e validada em 12/12/2026; Gold por fase 03b pendente. |
+| Databricks | Bronze (4.092), Silver v1 (4.092), fases v2 (4.092), indicadores v3 (148 ajustes) executadas; Gold 03a (anual) e 03b (39 grupos por fase) validadas em 12/12/2026. Gold longitudinal 03c pendente. |
 | Silver — fases | A visão v2 possui 4.092 mapeamentos; 2024 corroborado por relatório com diferença de 2 registros e 2025 por distribuição agregada oficial. Manter códigos originais e ressalvas documentadas. |
 | Gold anual | Médias sempre acompanhadas de N válido. Não comparar como evolução individual; INDE 2023/2024 tem ausência concentrada em algumas fases, 2025 tem RA renumerado. |
 | Gold por fase | Suprimir grupos com menos de 10 alunos e médias de indicadores com N menor que 10; reconciliar totais com Gold anual. |

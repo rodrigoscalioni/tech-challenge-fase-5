@@ -47,10 +47,34 @@ O Databricks SQL Editor retornou `OK` para `CREATE VIEW workspace.passos_magicos
 
 ## Próxima entrega: Gold por ano e fase (03b)
 
-O arquivo [`sql/03b_gold_indicadores_fase.sql`](../../sql/03b_gold_indicadores_fase.sql) está preparado para execução, mas **ainda não foi executado no Databricks**.
+O arquivo [`sql/03b_gold_indicadores_fase.sql`](../../sql/03b_gold_indicadores_fase.sql) **foi executado e validado em 12/12/2026** no Databricks.
 
 Fonte: Silver v3 restrita, agora agrupada por ano e `fase_nivel_v2` (0=ALFA, 1–11 conforme domínio e ano). Métricas: total, INDE, IDA, IEG, IAA, IPV e demais indicadores com N e média; percentuais de cobertura e contagens de ajustes.
 
 **Proteção de divulgação:** somente grupos com 10 ou mais registros são publicados. Médias de cada indicador são nulas se houver menos de 10 valores válidos no grupo. A validação exige reconciliar os totais anuais com a Gold 03a para detectar a existência de grupos omitidos. Revisar esse limiar segundo a política de divulgação antes de conectar Genie. Nenhuma informação individual aparece na visão.
 
 A distribuição do INDE pode ser incompleta em algumas fases, especialmente Fase 8 em 2023 e Fases 8/9 em 2024; nunca interpretar `inde_media IS NULL` como nota zero. A primeira consulta cria a View; a segunda valida totais e contagens por ano.
+
+## Evidência de execução — Gold por fase 03b (12/12/2026)
+
+O SQL Editor do Databricks retornou `OK` na criação da visão `workspace.passos_magicos.gold_indicadores_fase` e apresentou as seguintes contagens agregadas:
+
+| Ano | Fases publicadas | Estudantes | INDE N | IAA N | IPV N | Inglês N | Ajustes IAA | Ajustes IPV |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2022 | 8 | 860 | 860 | 860 | 860 | 283 | 0 | 0 |
+| 2023 | 9 | 1.014 | 931 | 951 | 938 | 334 | 0 | 26 |
+| 2024 | 10 | 1.156 | 1.054 | 1.054 | 1.054 | 474 | 122 | 0 |
+| 2025 | 12 | 1.062 | 1.062 | 1.062 | 1.062 | 476 | 0 | 0 |
+| **Total** | **39** | **4.092** | **3.907** | **3.927** | **3.914** | **1.567** | **122** | **26** |
+
+**Aceite da 03b:** os 39 grupos anuais/fase passam pelo limite mínimo de 10 observações; não houve omissão de registros na visão e todos os totais reconciliam com a Gold anual 03a. A regra do script suprime as médias por indicador quando há menos de 10 valores válidos. Antes de disponibilizar a view para terceiros ou para o Genie, revisar também a visibilidade das próprias contagens pequenas de valores válidos por indicador. A Gold por fase não contém RA, nomes ou quaisquer registros de estudantes individualizados.
+
+**Cuidado analítico:** INDE tem cobertura nula ou reduzida em certas fases de 2023/2024, portanto comparar médias entre fases e anos exige explicitar o denominador. Não interpretar média ausente como zero, e não apresentar diferenças de médias anuais como melhoria dos mesmos alunos.
+
+## Próxima entrega — primeira coorte longitudinal de INDE (03c)
+
+Arquivo [`sql/03c_gold_evolucao_inde_coortes.sql`](../../sql/03c_gold_evolucao_inde_coortes.sql), preparado e **ainda não executado** no Databricks. Cria a visão agregada `workspace.passos_magicos.gold_inde_pares_anuais`.
+
+Os pares consecutivos de 2022→2023 e 2023→2024 usam apenas RAs no domínio histórico validado. Os RAs de 2025 não entram em qualquer join. O resultado terá **2 linhas**, uma por par de anos, contendo número de RAs comuns, número de pares com INDE válido nos dois anos, médias pareadas e diferença média. Inclui contagens agregadas de verificações de idade/gênero/ingresso, sem registros individuais.
+
+**Não comparar diretamente a diferença média entre as duas transições como se fossem a mesma coorte**: os 600 pares de 2022→2023 e os 765 de 2023→2024 podem corresponder a grupos diferentes. Diferenças de cobertura e de metodologia PEDE podem afetar comparações. Não usar linguagem causal, retenção ou evasão com esse resultado.
