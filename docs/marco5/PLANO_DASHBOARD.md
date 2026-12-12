@@ -1,12 +1,12 @@
 # Dashboard executivo — Passos Mágicos
 
-**Status:** proposta de experiência e organização editorial aprovada para implementação técnica; dashboard ainda **não criado** no Databricks. Atualizado em 12/12/2026.
+**Status:** croqui HTML aprovado como direção visual; dashboard ainda **não criado** no Databricks. Estrutura de 4 páginas definida em 12/12/2026: implementar primeiro páginas 1–3, depois pesquisar e construir a página 4.
 
 ## Objetivo
 
 Ajudar uma pessoa gestora a responder **como variam os indicadores educacionais entre anos e fases e por que olhar só a média geral pode ser enganoso**. Diferenciar comparação de populações anuais de evolução dos mesmos estudantes. O dashboard será feito em Databricks AI/BI Dashboards com fontes Gold agregadas já executadas, mantendo Bronze e Silver restritas.
 
-## Estrutura sugerida (3 páginas)
+## Estrutura aprovada (4 páginas, em duas etapas)
 
 ### Página 1 — Visão Geral
 Fonte: `workspace.passos_magicos.gold_indicadores_ano` (03a).
@@ -30,6 +30,24 @@ Fontes: `gold_inde_pares_anuais` (03c), `gold_inde_coorte_fixa_2022_2024` (03d),
 - Mostrar N e cobertura: INDE dos demais registros em 2023 497/580 (85,69%) e 2024 620/722 (85,87%). Ressaltar que faltas podem afetar comparações.
 - Nenhuma trajetória 2025 por RA; não afirmar evasão, reingresso ou impacto causal.
 
+### Página 4 — Desenvolvimento além das notas (segunda etapa)
+
+**Pergunta:** o que os indicadores de engajamento (IEG) e autoavaliação (IAA) revelam sobre diferentes dimensões da trajetória dos estudantes, mesmo quando o INDE permanece estável?
+
+**Status:** hipótese de análise aprovada para exploração, mas **sem resultados calculados e sem view Gold criada ainda**.
+
+- Analisar evolução de IEG e IAA ano a ano, sempre mostrando médias **e denominadores válidos**. Para 2022–2024, privilegiar a **mesma coorte de RAs** nos anos comparados, condicionando a presença de cada indicador nos períodos necessários.
+- Investigar não só médias, mas distribuição e proporções de alunos que aumentaram, diminuíram ou permaneceram na mesma faixa, **somente se existirem dados suficientes e comparáveis**.
+- Verificar se estudantes com INDE relativamente estável apresentam mudanças em IEG e/ou IAA; definir previamente limiar operacional de estabilidade e executar análise de sensibilidade, sem transformar a correlação em causalidade.
+- Manter 2025 em séries agregadas separadas, **nunca** ligado a RA de 2022–2024. Comparações agregadas podem sofrer mudanças de população e de metodologia.
+- Para IAA de 2024, respeitar a política auditável de teto em 10 para 122 casos da Silver v3; comparar interpretação com a versão estrita quando relevante.
+- Verificar disponibilidade, escala e equivalência metodológica de IEG e IAA em cada ano antes de publicar conclusões. O IAA mede autoavaliação e o IEG engajamento conforme a metodologia PEDE; **nenhum deles comprova diretamente bem-estar psicológico, pertencimento, impacto terapêutico ou efeito causal do programa**.
+- Em dados por fase ou outros segmentos, aplicar proteção de pequenas contagens e revisão de permissões antes de abrir o dashboard a terceiros/Genie.
+
+**Direção narrativa:** humanizar a análise sem suavizar nem alterar os resultados educacionais das páginas 1–3. A quarta página complementa aquilo que o INDE sintetiza e explicita o que a base **não consegue medir**. Não usar depoimentos fictícios nem associar dados individuais a histórias pessoais.
+
+**Ordem de implementação:** concluir e validar Visão Geral, Diferenças por Fase e Trajetórias primeiro. Somente então criar consultas Gold agregadas e visuais da quarta página, a partir de perguntas específicas e testes de cobertura/semântica.
+
 ## Padrões de apresentação
 
 - Usar expressões acessíveis: **"Estudantes acompanhados nos três anos"** antes de "coorte fixa".
@@ -40,7 +58,7 @@ Fontes: `gold_inde_pares_anuais` (03c), `gold_inde_coorte_fixa_2022_2024` (03d),
 
 ## Critérios de aceite
 
-1. Dados mostrados reconciliam com Gold 03a–03e.
+1. Dados das três primeiras páginas reconciliam com Gold 03a–03e; a página 4 precisará de novos testes e datasets Gold agregados específicos antes de ser aceita.
 2. Não conectar Bronze ou Silver individuais ao dashboard público ou Genie.
 3. Não apresentar RA ou dados psicossociais, nomes, escola ou amostras individuais.
 4. Não permitir filtro que atribua a 2025 a mesma identidade de anos anteriores.
@@ -49,4 +67,4 @@ Fontes: `gold_inde_pares_anuais` (03c), `gold_inde_coorte_fixa_2022_2024` (03d),
 
 ## Próxima ação operacional
 
-No Databricks, abrir **Dashboards → Create dashboard**, nomear **Passos Mágicos | Panorama Educacional**, e começar com a página **Visão Geral**. Adicionar a view `workspace.passos_magicos.gold_indicadores_ano` como dataset; validar a prévia antes de criar elementos visuais.
+No Databricks, abrir **Dashboards → Create dashboard** (ou **New → Dashboard**, conforme a interface), nomear **Passos Mágicos | Panorama Educacional**, e começar com a página **Visão Geral**. Na guia **Data**, adicionar a view `workspace.passos_magicos.gold_indicadores_ano` como dataset do Unity Catalog; validar a prévia antes de criar elementos visuais no **Canvas**. As páginas 2 e 3 serão construídas em sequência; a página 4 só depois.
