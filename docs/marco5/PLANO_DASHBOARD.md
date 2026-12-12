@@ -1,6 +1,6 @@
 # Dashboard executivo — Passos Mágicos
 
-**Status:** croqui HTML aprovado como direção visual; dashboard ainda **não criado** no Databricks. Estrutura de 4 páginas definida em 12/12/2026: implementar primeiro páginas 1–3, depois pesquisar e construir a página 4.
+**Status (12/12/2026):** dashboard "Passos Mágicos | Panorama Educacional" criado no Databricks; primeiras três páginas montadas no Canvas e a quarta página iniciada com gráfico anual de IEG e IAA (Gold 03a). Próximo diagnóstico longitudinal 03f preparado no GitHub, ainda não executado nem publicado no dashboard. Revisão final de privacidade, filtros e publicação pendente.
 
 ## Objetivo
 
@@ -34,9 +34,10 @@ Fontes: `gold_inde_pares_anuais` (03c), `gold_inde_coorte_fixa_2022_2024` (03d),
 
 **Pergunta:** o que os indicadores de engajamento (IEG) e autoavaliação (IAA) revelam sobre diferentes dimensões da trajetória dos estudantes, mesmo quando o INDE permanece estável?
 
-**Status:** hipótese de análise aprovada para exploração, mas **sem resultados calculados e sem view Gold criada ainda**.
+**Status:** visualização das médias anuais de IEG e IAA 2022–2025 montada no dashboard usando Gold 03a; não é análise dos mesmos estudantes. Consulta Gold longitudinal 03f preparada e ainda não executada.
 
 - Analisar evolução de IEG e IAA ano a ano, sempre mostrando médias **e denominadores válidos**. Para 2022–2024, privilegiar a **mesma coorte de RAs** nos anos comparados, condicionando a presença de cada indicador nos períodos necessários.
+- Primeiro teste dedicado: [SQL 03f](../../sql/03f_gold_ieg_iaa_coorte_fixa.sql), restringindo a 2022–2024, aos 434 RAs com INDE completo e, dentro deles, à **subcoorte** com IEG e IAA válidos nos três anos. A subcoorte terá N próprio a ser medido, sem presumir que todos os 434 possuam as duas métricas completas. Médias INDE/IEG/IAA serão calculadas no mesmo universo fixo; visão final contém três linhas agregadas.
 - Investigar não só médias, mas distribuição e proporções de alunos que aumentaram, diminuíram ou permaneceram na mesma faixa, **somente se existirem dados suficientes e comparáveis**.
 - Verificar se estudantes com INDE relativamente estável apresentam mudanças em IEG e/ou IAA; definir previamente limiar operacional de estabilidade e executar análise de sensibilidade, sem transformar a correlação em causalidade.
 - Manter 2025 em séries agregadas separadas, **nunca** ligado a RA de 2022–2024. Comparações agregadas podem sofrer mudanças de população e de metodologia.
