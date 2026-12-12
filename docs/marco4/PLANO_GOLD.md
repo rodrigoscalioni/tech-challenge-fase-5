@@ -1,6 +1,6 @@
 # Marco 4 — Planejamento da camada Gold
 
-**Status:** primeiro SQL disponível para execução, mas ainda não executado no Databricks.
+**Status:** visão Gold anual 03a criada e validada no Databricks em 12/12/2026; Gold por fase 03b preparada, ainda não executada.
 
 ## Primeira entrega: indicadores agregados por ano
 
@@ -29,3 +29,28 @@ IAA 2024 e IPV 2023 usam exclusivamente o derivado auditável da Silver v3, com 
 6. Nenhum RA, nome, endereço, recomendações psicossociais ou outras colunas individuais na Gold.
 
 A primeira consulta do script cria a view e a segunda devolve o resumo anual para conferência.
+
+## Evidência de execução e aceite — Gold anual 03a (12/12/2026)
+
+O Databricks SQL Editor retornou `OK` para `CREATE VIEW workspace.passos_magicos.gold_indicadores_ano` e a segunda consulta retornou os resultados agregados abaixo, compartilhados por imagem:
+
+| Ano | Registros | INDE N | INDE médio | IAA N | IAA médio | IPV N | IPV médio | IPP N | Inglês N | Ajustes IAA | Ajustes IPV | Fases não mapeadas |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2022 | 860 | 860 | 7,0362 | 860 | 8,2744 | 860 | 7,2536 | 0 | 283 | 0 | 0 | 0 |
+| 2023 | 1.014 | 931 | 7,3423 | 951 | 6,9030 | 938 | 8,0276 | 938 | 334 | 0 | 26 | 0 |
+| 2024 | 1.156 | 1.054 | 7,3967 | 1.054 | 8,5433 | 1.054 | 7,3543 | 1.054 | 474 | 122 | 0 | 0 |
+| 2025 | 1.062 | 1.062 | 7,3802 | 1.062 | 8,6477 | 1.062 | 7,4120 | 1.062 | 476 | 0 | 0 | 0 |
+
+**03a aceita:** 4 linhas, total 4.092, regras de INDE por ano e 148 ajustes aplicados, IPP não disponível em 2022 e todas as fases mapeadas. O código não possui RA nem informação pessoal.
+
+**Interpretação obrigatória:** médias de INDE não usam necessariamente a mesma população em cada ano (2023: 931/1.014; 2024: 1.054/1.156; 2025: 1.062/1.062) e 2025 não tem chave de trajetória individual compatível. Assim, variações dessas médias **não** são evolução individual, efeito causal do programa ou indicadores de evasão.
+
+## Próxima entrega: Gold por ano e fase (03b)
+
+O arquivo [`sql/03b_gold_indicadores_fase.sql`](../../sql/03b_gold_indicadores_fase.sql) está preparado para execução, mas **ainda não foi executado no Databricks**.
+
+Fonte: Silver v3 restrita, agora agrupada por ano e `fase_nivel_v2` (0=ALFA, 1–11 conforme domínio e ano). Métricas: total, INDE, IDA, IEG, IAA, IPV e demais indicadores com N e média; percentuais de cobertura e contagens de ajustes.
+
+**Proteção de divulgação:** somente grupos com 10 ou mais registros são publicados. Médias de cada indicador são nulas se houver menos de 10 valores válidos no grupo. A validação exige reconciliar os totais anuais com a Gold 03a para detectar a existência de grupos omitidos. Revisar esse limiar segundo a política de divulgação antes de conectar Genie. Nenhuma informação individual aparece na visão.
+
+A distribuição do INDE pode ser incompleta em algumas fases, especialmente Fase 8 em 2023 e Fases 8/9 em 2024; nunca interpretar `inde_media IS NULL` como nota zero. A primeira consulta cria a View; a segunda valida totais e contagens por ano.
