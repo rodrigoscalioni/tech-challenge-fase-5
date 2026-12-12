@@ -11,11 +11,11 @@
 | Séries | Comparar 2022–2025 apenas no agregado; trajetórias por RA em 2022–2024 após auditoria |
 | Qualidade | Preservar marcadores 75, INCLUIR, erros Excel e ausências sem convertê-los em zero |
 | Privacidade | Não versionar dados individuais ou arquivos exportados no GitHub |
-| Databricks | Bronze e Silver v1/v2/v3 validadas; Gold 03a (anual), 03b (por fase) e 03c (INDE em pares consecutivos) criadas em 12/12/2026; 03d coorte fixa preparada, não executada. |
+| Databricks | Bronze e Silver v1/v2/v3 validadas; Gold 03a/03b/03c/03d executadas em 12/12/2026. 03d: coorte 468 RAs, 434 INDEs completos, variação média 2022→2024 de −0,0025. 03e aguardando execução. |
 | Silver — fases | A visão v2 possui 4.092 mapeamentos; 2024 corroborado por relatório com diferença de 2 registros e 2025 por distribuição agregada oficial. Manter códigos originais e ressalvas documentadas. |
 | Gold anual | Médias sempre acompanhadas de N válido. Não comparar como evolução individual; INDE 2023/2024 tem ausência concentrada em algumas fases, 2025 tem RA renumerado. |
 | Gold por fase | Suprimir grupos com menos de 10 alunos e médias de indicadores com N menor que 10; reconciliar totais com Gold anual. |
-| Gold longitudinal | Comparação de médias anuais 03a e diferenças pareadas 03c podem apontar sinais opostos. Distinguir coortes e disponibilidade do INDE; estudar os mesmos RAs em três anos com 03d. Sem inferência causal e sem vínculo individual de 2025. |
+| Gold longitudinal | Na 03d os 434 RAs com INDE nos três anos apresentaram variação 2022→2024 de −0,0025, enquanto médias gerais 03a variaram +0,3605 (populações/denominadores distintos). Não afirmar efeito causal ou explicação exclusiva por composição sem estudo 03e. Não vincular RAs de 2025. |
 | Genie | Proibir perguntas de trajetória individual até 2025 sem chave confiável; validar ao menos cinco perguntas contra SQL |
 
 A planilha oficial deve ser tratada como a única fonte dos registros. Os demais relatórios são referências metodológicas.

@@ -1,6 +1,6 @@
 # Marco 4 — Planejamento da camada Gold
 
-**Status:** visão Gold anual 03a criada e validada no Databricks em 12/12/2026; Gold por fase 03b preparada, ainda não executada.
+**Status:** Gold anual 03a, por fase 03b, pares longitudinais 03c e coorte fixa 03d criadas no Databricks em 12/12/2026. Comparação de composição 03e preparada e ainda não executada.
 
 ## Primeira entrega: indicadores agregados por ano
 
@@ -93,3 +93,28 @@ No Databricks, a instrução `CREATE VIEW workspace.passos_magicos.gold_inde_par
 O screenshot tem colunas finais cortadas à direita; **ainda faltam os valores de `pares_inde_diminuiu`, `pares_inde_igual` e das três contagens de inconsistências** para encerrar a validação integral da 03c. Não inventar essas contagens; inspecionar pelo SQL Editor posteriormente.
 
 **Próxima entrega:** [`03d_gold_inde_coorte_fixa.sql`](../../sql/03d_gold_inde_coorte_fixa.sql) propõe uma coorte **fixa** de RAs observados em 2022, 2023 e 2024 (esperado: 468), filtrando notas de INDE válidas em **todos os três anos** para comparar médias/variações. A visão é agregada e restrita a 2022–2024. Assim testamos se o sinal da variação persiste quando o universo é mantido constante. Não usar a ausência do aluno em um ano como sinônimo de evasão.
+
+## Gold 03d — Coorte fixa de três anos: execução e interpretação (12/12/2026)
+
+**Evidência:** resultado de execução Databricks (primeira consulta `OK`) e CSV de saída agregada `03d_gold_inde_coorte_fixa.csv` compartilhado pelo operador. O CSV não contém RAs nem dados individuais e **não foi versionado no repositório**.
+
+| Métrica | Valor |
+|---|---:|
+| RAs presentes em 2022, 2023 e 2024 | 468 |
+| RAs com INDE numérico nos três anos | 434 |
+| Cobertura da coorte por INDE completo | 92,74% |
+| INDE médio em 2022 da coorte completa | 7,3787 |
+| INDE médio em 2023 da coorte completa | 7,3493 |
+| INDE médio em 2024 da coorte completa | 7,3762 |
+| Variação média 2022→2023 | −0,0295 |
+| Variação média 2023→2024 | +0,0269 |
+| Variação média 2022→2024 | −0,0025 |
+| INDE aumentou 2022→2023 | 216 de 434 |
+| INDE aumentou 2023→2024 | 240 de 434 |
+| INDE aumentou 2022→2024 | 240 de 434 |
+
+A Gold 03d **foi criada e validada quanto à contagem e à consistência do cálculo das variações**: 434 observações completas no grupo, 34 dos 468 RAs presentes nos três anos sem INDE válido em algum deles. A variação acumulada média −0,0025 na escala 0–10 é praticamente nula em magnitude; isso **não prova equivalência estatística**, pois intervalos de incerteza não foram estimados.
+
+**Insight central, com cautela:** Gold 03a (populações anuais variáveis) registra INDE 7,0362 (2022) e 7,3967 (2024), diferença +0,3605. A Gold 03d, que exige **a mesma coorte e INDE válido nos três anos**, registra diferença −0,0025. Não afirmar que a composição populacional explica integralmente a discrepância: faltam análise de cobertura/seleção, diferenças de fase e verificação de estabilidade metodológica do INDE. A Gold 03c utiliza coortes pareadas que mudam entre as duas transições; comparar diretamente suas variações com as da 03d não implica contradição.
+
+**Próximo diagnóstico:** [`sql/03e_gold_composicao_coorte.sql`](../../sql/03e_gold_composicao_coorte.sql), que separa a coorte fixa com INDE completo (434 RAs) dos demais registros observados em cada ano, sempre 2022–2024. Avaliar cobertura e média do INDE por grupo, sem RAs ou identidades na publicação. Não realizar joins de 2025.
