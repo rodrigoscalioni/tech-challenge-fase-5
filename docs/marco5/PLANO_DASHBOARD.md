@@ -88,10 +88,26 @@ A segunda consulta no Databricks retornou três linhas, validadas pelo print do 
 
 O segundo gráfico longitudinal (INDE, IEG, IAA para os mesmos 434 estudantes) foi criado e visualmente conferido em 12/12/2026. Não há rótulos permanentes sobrepostos; a série usa escala 0–10 e distingue os três indicadores.
 
-Próxima hipótese **a testar, sem antecipar conclusões**: entre estudantes cujo INDE variou pouco ao longo dos três anos, há aumento em IEG e/ou IAA entre 2022 e 2024? O arquivo [`03g_gold_inde_estavel_ieg_iaa.sql`](../../sql/03g_gold_inde_estavel_ieg_iaa.sql) prepara uma Gold restrita a **agregados**, sem identificadores.
+Hipótese **testada** pela [consulta 03g](../../sql/03g_gold_inde_estavel_ieg_iaa.sql) no Databricks: há estudantes com INDE relativamente estável que apresentaram aumento em IEG e/ou IAA. As oscilações dos indicadores não podem ser interpretadas como impacto causal ou melhora psicossocial comprovada.
 
 **Definição operacional de INDE estável:** amplitude entre os três INDEs válidos de 2022, 2023 e 2024 (`MAX - MIN`) de no máximo 0,10 / 0,25 / 0,50 ponto (análise de sensibilidade). A amplitude evita chamar de 'estável' alguém que caiu muito em 2023 e voltou ao ponto inicial em 2024. Os pontos de corte são escolhas metodológicas do projeto, não classificações oficiais da ONG.
 
 **Mudança em IEG/IAA:** aumentou se o valor analítico de 2024 for **maior que** o de 2022. Também calcular aumento de pelo menos 0,5 ponto, como cenário mais exigente; uma mudança positiva mínima não implica melhoria substantiva. IAA de 2024 utiliza teto analítico v3, preservando a fonte original.
 
 **Governança e interpretação:** 2025 não entra em nenhuma ligação individual. Nenhum RA ou registro individual é projetado no resultado. Só publicar visual com grupos suficientemente grandes, revisando contagens pequenas. IEG e IAA não medem diretamente saúde mental ou o impacto causal da ONG. A comparação da metodologia PEDE entre anos permanece uma ressalva importante.
+
+## Resultado 03g — estabilidade do INDE e outras dimensões (12/12/2026)
+
+**Origem:** arquivo CSV de saída da Gold 03g fornecido pelo operador; este CSV não é versionado no GitHub. A consulta devolveu **duas linhas**, correspondentes aos limiares 0,25 e 0,50. O limiar 0,10 foi omitido pela regra `n_inde_estavel >= 10`, e não deve ser apresentado como zero.
+
+| Amplitude máxima do INDE, 2022–2024 | Estudantes com INDE estável | Proporção da coorte (434) | Com aumento de IEG e/ou IAA | Proporção entre estáveis |
+|---|---:|---:|---:|---:|
+| 0,10 ponto | Grupo de tamanho insuficiente para divulgação | Não divulgada | Não divulgado | Não divulgada |
+| 0,25 ponto | 27 | 6,22% | 17 | 62,96% |
+| 0,50 ponto | 93 | 21,43% | 62 | 66,67% |
+
+Para o limiar de **0,50 ponto**: 39/93 (41,94%) tiveram aumento de IEG, 37/93 (39,78%) de IAA, 14/93 (15,05%) de ambos; 17 e 25, respectivamente, tiveram aumento de pelo menos 0,5 ponto em IEG e IAA. Essas categorias se sobrepõem. **31/93 não registraram aumento em nenhuma**. Apesar disso, as mudanças médias do grupo foram **IEG −0,4640 e IAA −0,1633**, portanto não afirmar melhoria média nem desenvolvimento psicológico comprovado. O aumento é definido apenas como diferença positiva do indicador de 2022 para 2024, e o filtro de estabilidade considera os três anos.
+
+**Governança de pequenos grupos:** a visão diagnóstica 03g também devolve algumas subcontagens abaixo de dez para o limiar 0,25, mesmo com grupo principal de 27; **não conectar 03g diretamente ao dashboard publicado ou ao Genie**. Divulgar apenas agregados seguros. A consulta [03h](../../sql/03h_gold_resumo_inde_estavel.sql) prepara uma visão de uma linha com limiar 0,50 e contagens revisadas, sem pequenas células. A visão 03h ainda não foi executada.
+
+**Sugestão para a quarta página:** um cartão "66,7% apresentaram aumento no IEG e/ou IAA" acompanhado obrigatoriamente de "62 de 93 estudantes com amplitude de INDE de até 0,50 entre 2022–2024"; segundo texto explicando que aumentos individuais coexistem com queda média dos indicadores. Manter a série dos 434 estudantes existente no topo. Não usar esse resultado como evidência de efeito terapêutico ou causal da ONG.

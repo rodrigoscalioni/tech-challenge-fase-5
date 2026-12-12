@@ -11,11 +11,12 @@
 | Séries | Comparar 2022–2025 apenas no agregado; trajetórias por RA em 2022–2024 após auditoria |
 | Qualidade | Preservar marcadores 75, INCLUIR, erros Excel e ausências sem convertê-los em zero |
 | Privacidade | Não versionar dados individuais ou arquivos exportados no GitHub |
-| Databricks | Bronze/Silver v1/v2/v3 validadas; Gold 03a/03b/03c/03d/03e executadas em 12/12/2026. A 03e reconciliou 6 grupos de composição e cobertura. Dashboard e Genie pendentes. |
+| Databricks | Bronze e Silver v1/v2/v3 validadas; Gold 03a–03g executadas (03c: checagem de colunas finais pendente); 4 páginas do dashboard em construção, com a quarta incluindo gráficos anuais e longitudinais; 03h preparado, ainda não executado. Publicação e Genie dedicado pendentes. |
 | Silver — fases | A visão v2 possui 4.092 mapeamentos; 2024 corroborado por relatório com diferença de 2 registros e 2025 por distribuição agregada oficial. Manter códigos originais e ressalvas documentadas. |
 | Gold anual | Médias sempre acompanhadas de N válido. Não comparar como evolução individual; INDE 2023/2024 tem ausência concentrada em algumas fases, 2025 tem RA renumerado. |
 | Gold por fase | Suprimir grupos com menos de 10 alunos e médias de indicadores com N menor que 10; reconciliar totais com Gold anual. |
 | Gold longitudinal | Na 03d os 434 RAs com INDE nos três anos apresentaram variação média −0,0025 (2022→2024), versus +0,3605 nas médias gerais da 03a. A 03e mostrou médias de 6,6872→7,4110 nos demais registros (grupo variável) e coberturas distintas. Nenhuma conclusão causal, nem vinculação de RA de 2025. |
+| Dados pequenos na Gold 03g | Não divulgar subcontagens menores que 10; a visão diagnóstica 03g não deve alimentar Genie/dashboard compartilhado. Criar resumo seguro 03h apenas para limite de amplitude INDE <=0,50; revisar ACLs das fontes. |
 | Genie | Proibir perguntas de trajetória individual até 2025 sem chave confiável; validar ao menos cinco perguntas contra SQL |
 
 A planilha oficial deve ser tratada como a única fonte dos registros. Os demais relatórios são referências metodológicas.
