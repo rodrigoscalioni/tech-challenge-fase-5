@@ -1,6 +1,6 @@
 # Dashboard executivo — Passos Mágicos
 
-**Status (12/12/2026):** dashboard "Passos Mágicos | Panorama Educacional" criado no Databricks; primeiras três páginas montadas no Canvas e a quarta página iniciada com gráfico anual de IEG e IAA (Gold 03a). Próximo diagnóstico longitudinal 03f preparado no GitHub, ainda não executado nem publicado no dashboard. Revisão final de privacidade, filtros e publicação pendente.
+**Status (12/12/2026):** dashboard criado no Databricks; três primeiras páginas montadas. Na quarta, gráficos de IEG/IAA da população anual (03a) e de INDE/IEG/IAA da coorte de 434 (03f) montados no Canvas e conferidos visualmente. Consulta 03g de sensibilidade e trajetórias individuais agregadas preparada no GitHub, ainda não executada. Revisão final de privacidade, filtros e publicação pendente.
 
 ## Objetivo
 
@@ -34,7 +34,7 @@ Fontes: `gold_inde_pares_anuais` (03c), `gold_inde_coorte_fixa_2022_2024` (03d),
 
 **Pergunta:** o que os indicadores de engajamento (IEG) e autoavaliação (IAA) revelam sobre diferentes dimensões da trajetória dos estudantes, mesmo quando o INDE permanece estável?
 
-**Status (12/12/2026):** gráfico das médias anuais IEG/IAA montado (Gold 03a) e consulta Gold longitudinal 03f **executada e conferida no Databricks**. Construção do gráfico da coorte fixa na quarta página ainda pendente.
+**Status (12/12/2026):** gráficos da média anual IEG/IAA (Gold 03a) e da coorte fixa de 434 com INDE/IEG/IAA (Gold 03f) estão montados no Canvas. Consulta 03g ainda não executada. Verificação metodológica de comparabilidade entre anos permanece em aberto.
 
 - Analisar evolução de IEG e IAA ano a ano, sempre mostrando médias **e denominadores válidos**. Para 2022–2024, privilegiar a **mesma coorte de RAs** nos anos comparados, condicionando a presença de cada indicador nos períodos necessários.
 - Primeiro teste dedicado: [SQL 03f](../../sql/03f_gold_ieg_iaa_coorte_fixa.sql), executado: os **434 RAs** com INDE válido nos três anos também têm IEG e IAA válidos nos três anos (cobertura interna 100%). O resultado possui três linhas agregadas da **mesma população**. Atenção: 100% decorre da cobertura no grupo selecionado, não representa os 468 RAs presentes nos três anos, tampouco todos os estudantes.
@@ -83,3 +83,15 @@ A segunda consulta no Databricks retornou três linhas, validadas pelo print do 
 **Variação média de 2022 a 2024, mesmos 434 RAs:** INDE −0,0025; IEG −0,5795; IAA −0,0479. Diferenças intermediárias: IEG +0,2070 (2022→2023) e −0,7865 (2023→2024); IAA −1,8046 e +1,7567 respectivamente. A amplitude entre anos de IAA **não comprova alteração socioemocional**, e pode refletir mudanças na mensuração/metodologia; verificar equivalência entre os anos antes de interpretar mudança de comportamento. IAA 2024 utiliza o teto analítico auditado da Silver v3.
 
 **Próximo passo no dashboard:** incluir a view `workspace.passos_magicos.gold_ieg_iaa_coorte_fixa` como dataset e criar gráfico dos três indicadores, marcando que se refere exclusivamente a 2022–2024 e aos mesmos 434 RAs. Não misturar com gráfico anual das populações distintas sem legenda. Em etapa posterior, avaliar distribuição de variações individuais usando somente agregados e limiar predefinido de INDE estável, com cautela por regressão à média e comparabilidade das medidas.
+
+## Quarta aba — estudo 03g, estabilidade do INDE e variações IEG/IAA
+
+O segundo gráfico longitudinal (INDE, IEG, IAA para os mesmos 434 estudantes) foi criado e visualmente conferido em 12/12/2026. Não há rótulos permanentes sobrepostos; a série usa escala 0–10 e distingue os três indicadores.
+
+Próxima hipótese **a testar, sem antecipar conclusões**: entre estudantes cujo INDE variou pouco ao longo dos três anos, há aumento em IEG e/ou IAA entre 2022 e 2024? O arquivo [`03g_gold_inde_estavel_ieg_iaa.sql`](../../sql/03g_gold_inde_estavel_ieg_iaa.sql) prepara uma Gold restrita a **agregados**, sem identificadores.
+
+**Definição operacional de INDE estável:** amplitude entre os três INDEs válidos de 2022, 2023 e 2024 (`MAX - MIN`) de no máximo 0,10 / 0,25 / 0,50 ponto (análise de sensibilidade). A amplitude evita chamar de 'estável' alguém que caiu muito em 2023 e voltou ao ponto inicial em 2024. Os pontos de corte são escolhas metodológicas do projeto, não classificações oficiais da ONG.
+
+**Mudança em IEG/IAA:** aumentou se o valor analítico de 2024 for **maior que** o de 2022. Também calcular aumento de pelo menos 0,5 ponto, como cenário mais exigente; uma mudança positiva mínima não implica melhoria substantiva. IAA de 2024 utiliza teto analítico v3, preservando a fonte original.
+
+**Governança e interpretação:** 2025 não entra em nenhuma ligação individual. Nenhum RA ou registro individual é projetado no resultado. Só publicar visual com grupos suficientemente grandes, revisando contagens pequenas. IEG e IAA não medem diretamente saúde mental ou o impacto causal da ONG. A comparação da metodologia PEDE entre anos permanece uma ressalva importante.
