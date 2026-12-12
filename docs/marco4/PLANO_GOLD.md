@@ -1,6 +1,6 @@
 # Marco 4 — Planejamento da camada Gold
 
-**Status:** Gold anual 03a, por fase 03b, pares longitudinais 03c e coorte fixa 03d criadas no Databricks em 12/12/2026. Comparação de composição 03e preparada e ainda não executada.
+**Status:** Gold 03a–03e criadas e reconciliadas no Databricks em 12/12/2026. Protótipo de dashboard pendente; validação das colunas finais de 03c pendente.
 
 ## Primeira entrega: indicadores agregados por ano
 
@@ -118,3 +118,26 @@ A Gold 03d **foi criada e validada quanto à contagem e à consistência do cál
 **Insight central, com cautela:** Gold 03a (populações anuais variáveis) registra INDE 7,0362 (2022) e 7,3967 (2024), diferença +0,3605. A Gold 03d, que exige **a mesma coorte e INDE válido nos três anos**, registra diferença −0,0025. Não afirmar que a composição populacional explica integralmente a discrepância: faltam análise de cobertura/seleção, diferenças de fase e verificação de estabilidade metodológica do INDE. A Gold 03c utiliza coortes pareadas que mudam entre as duas transições; comparar diretamente suas variações com as da 03d não implica contradição.
 
 **Próximo diagnóstico:** [`sql/03e_gold_composicao_coorte.sql`](../../sql/03e_gold_composicao_coorte.sql), que separa a coorte fixa com INDE completo (434 RAs) dos demais registros observados em cada ano, sempre 2022–2024. Avaliar cobertura e média do INDE por grupo, sem RAs ou identidades na publicação. Não realizar joins de 2025.
+
+## Gold 03e — composição da coorte: execução e interpretação (12/12/2026)
+
+**Evidência:** Databricks SQL Editor retornou `OK` ao criar `workspace.passos_magicos.gold_composicao_coorte_inde`, e a segunda instrução apresentou seis grupos, sem informação individual.
+
+| Ano | Grupo | Registros | INDE válido (N) | Cobertura | INDE médio |
+|---|---|---:|---:|---:|---:|
+| 2022 | Coorte fixa com 3 INDEs válidos | 434 | 434 | 100% | 7,3787 |
+| 2022 | Demais registros do ano | 426 | 426 | 100% | 6,6872 |
+| 2023 | Coorte fixa com 3 INDEs válidos | 434 | 434 | 100% | 7,3493 |
+| 2023 | Demais registros do ano | 580 | 497 | 85,69% | 7,3362 |
+| 2024 | Coorte fixa com 3 INDEs válidos | 434 | 434 | 100% | 7,3762 |
+| 2024 | Demais registros do ano | 722 | 620 | 85,87% | 7,4110 |
+
+**Conciliação:** total de registros por ano 860 / 1.014 / 1.156 e INDEs válidos 860 / 931 / 1.054, exatamente como Gold 03a. A visão Gold 03e foi criada e validada.
+
+**Leitura:** o grupo fixo tem INDE médio 7,3787→7,3762, diferença −0,0025, e os demais registros têm 6,6872→7,4110, diferença +0,7238. A diferença entre médias gerais de 2022 e 2024 é +0,3605. A fração da coorte fixa entre os INDEs válidos diminui de 434/860 (50,47%) para 434/1.054 (41,18%). Portanto, comparar anos envolve mudança de composição e cobertura. **Não** atribuir todo o aumento à mudança do peso dos grupos: a média do grupo residual também muda muito, e ele **não é uma coorte fixa**. Suas diferenças de média podem refletir entradas, saídas, fases, avaliações e composição, sem comprovar a melhoria dos mesmos estudantes.
+
+**Ressalva:** não assumir que INDE é perfeitamente comparável metodologicamente entre 2022 e 2024 sem verificar fórmulas e procedimentos; não inferir efeito causal do programa. Exibir N válido, cobertura e população comparada.
+
+## Transição: do diagnóstico para o dashboard
+
+A fase analítica inicial 03a–03e está **executada e conciliada**. Evitar abrir novas consultas exploratórias sem pergunta ou teste definido. Próximo artefato: [plano de dashboard](../marco5/PLANO_DASHBOARD.md), com três páginas e fontes Gold já existentes. Pendência residual: conferir as colunas finais da saída 03c, pois o print compartilhado ficou cortado; não impedir o protótipo do dashboard por esse detalhe.
