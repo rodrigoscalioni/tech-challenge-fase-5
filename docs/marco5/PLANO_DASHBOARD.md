@@ -108,6 +108,31 @@ Hipótese **testada** pela [consulta 03g](../../sql/03g_gold_inde_estavel_ieg_ia
 
 Para o limiar de **0,50 ponto**: 39/93 (41,94%) tiveram aumento de IEG, 37/93 (39,78%) de IAA, 14/93 (15,05%) de ambos; 17 e 25, respectivamente, tiveram aumento de pelo menos 0,5 ponto em IEG e IAA. Essas categorias se sobrepõem. **31/93 não registraram aumento em nenhuma**. Apesar disso, as mudanças médias do grupo foram **IEG −0,4640 e IAA −0,1633**, portanto não afirmar melhoria média nem desenvolvimento psicológico comprovado. O aumento é definido apenas como diferença positiva do indicador de 2022 para 2024, e o filtro de estabilidade considera os três anos.
 
-**Governança de pequenos grupos:** a visão diagnóstica 03g também devolve algumas subcontagens abaixo de dez para o limiar 0,25, mesmo com grupo principal de 27; **não conectar 03g diretamente ao dashboard publicado ou ao Genie**. Divulgar apenas agregados seguros. A consulta [03h](../../sql/03h_gold_resumo_inde_estavel.sql) prepara uma visão de uma linha com limiar 0,50 e contagens revisadas, sem pequenas células. A visão 03h ainda não foi executada.
+**Governança de pequenos grupos:** a visão diagnóstica 03g também devolve algumas subcontagens abaixo de dez para o limiar 0,25, mesmo com grupo principal de 27; **não conectar 03g diretamente ao dashboard publicado ou ao Genie**. Divulgar apenas agregados seguros. A consulta [03h](../../sql/03h_gold_resumo_inde_estavel.sql) prepara uma visão de uma linha com limiar 0,50 e contagens revisadas, sem pequenas células. **A visão 03h foi executada e validada em 12/12/2026**, com uma linha e todos os campos reconciliados com o diagnóstico 03g. O CSV de saída foi compartilhado apenas para conferência; não é versionado no GitHub.
 
 **Sugestão para a quarta página:** um cartão "66,7% apresentaram aumento no IEG e/ou IAA" acompanhado obrigatoriamente de "62 de 93 estudantes com amplitude de INDE de até 0,50 entre 2022–2024"; segundo texto explicando que aumentos individuais coexistem com queda média dos indicadores. Manter a série dos 434 estudantes existente no topo. Não usar esse resultado como evidência de efeito terapêutico ou causal da ONG.
+
+## Aceite da visão Gold 03h — resultado obtido (12/12/2026)
+
+Arquivo enviado pelo operador: `03h_gold_resumo_inde_estavel.csv`, com uma única linha de agregados. Conferência:
+
+| Campo | Resultado |
+|---|---:|
+| `limiar_inde` | 0,50 |
+| `coorte_total` | 434 |
+| `n_inde_estavel` | 93 |
+| `pct_inde_estavel` | 21,43% |
+| `n_ao_menos_um_aumentou` | 62 |
+| `n_sem_aumento_em_ambos` | 31 |
+| `pct_ao_menos_um_aumentou` | 66,67% |
+| `n_ieg_aumentou` | 39 |
+| `n_iaa_aumentou` | 37 |
+| `n_ambos_aumentaram` | 14 |
+| `n_ieg_aumentou_meio_ponto` | 17 |
+| `n_iaa_aumentou_meio_ponto` | 25 |
+| `delta_medio_ieg` | −0,4640 |
+| `delta_medio_iaa` | −0,1633 |
+
+**Aceite dos cálculos:** uma linha, somente limite 0,50, todas as contagens reconciliadas com 03g; (62 + 31 = 93), (39 + 37 - 14 = 62). O indicador de aumento em qualquer uma das dimensões (66,67%) **não implica melhora média**, pois as médias das variações individuais são negativas nos dois indicadores. A classe de INDE estável é definida pela **amplitude máxima nos três anos**; IEG/IAA aumentaram se 2024 > 2022.
+
+**Próximo passo visual:** adicionar como dataset exclusivamente `workspace.passos_magicos.gold_resumo_inde_estavel`, depois criar cartão/destaque 66,67% (62 de 93), acompanhado de um quadro compacto com as variações médias negativas, para evitar leitura seletiva. **Privacidade:** publicar somente após verificação de permissões das views e políticas de compartilhamento, especialmente as permissões herdadas para ler Silver. Não conectar 03g (diagnóstico detalhado) nem expor RAs.
