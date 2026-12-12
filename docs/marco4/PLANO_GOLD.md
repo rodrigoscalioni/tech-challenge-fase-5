@@ -73,8 +73,23 @@ O SQL Editor do Databricks retornou `OK` na criação da visão `workspace.passo
 
 ## Próxima entrega — primeira coorte longitudinal de INDE (03c)
 
-Arquivo [`sql/03c_gold_evolucao_inde_coortes.sql`](../../sql/03c_gold_evolucao_inde_coortes.sql), preparado e **ainda não executado** no Databricks. Cria a visão agregada `workspace.passos_magicos.gold_inde_pares_anuais`.
+Arquivo [`sql/03c_gold_evolucao_inde_coortes.sql`](../../sql/03c_gold_evolucao_inde_coortes.sql), executado no Databricks em 12/12/2026 (resultados principais conferidos; colunas finais ainda pendentes de conferência). Cria a visão agregada `workspace.passos_magicos.gold_inde_pares_anuais`.
 
 Os pares consecutivos de 2022→2023 e 2023→2024 usam apenas RAs no domínio histórico validado. Os RAs de 2025 não entram em qualquer join. O resultado terá **2 linhas**, uma por par de anos, contendo número de RAs comuns, número de pares com INDE válido nos dois anos, médias pareadas e diferença média. Inclui contagens agregadas de verificações de idade/gênero/ingresso, sem registros individuais.
 
 **Não comparar diretamente a diferença média entre as duas transições como se fossem a mesma coorte**: os 600 pares de 2022→2023 e os 765 de 2023→2024 podem corresponder a grupos diferentes. Diferenças de cobertura e de metodologia PEDE podem afetar comparações. Não usar linguagem causal, retenção ou evasão com esse resultado.
+
+## Evidência parcial 03c — coortes pareadas consecutivas (12/12/2026)
+
+No Databricks, a instrução `CREATE VIEW workspace.passos_magicos.gold_inde_pares_anuais` retornou `OK`. O resultado SQL (imagem) mostrou duas transições:
+
+| Comparação | RAs em comum | Pares com INDE em ambos os anos | Média inicial (pares) | Média final (pares) | Variação média pareada | INDE aumentou |
+|---|---:|---:|---:|---:|---:|---:|
+| 2022→2023 | 600 | 570 | 7,2605 | 7,2358 | −0,0248 | 281 |
+| 2023→2024 | 765 | 678 | 7,4496 | 7,3995 | −0,0501 | 342 |
+
+**Achado relevante:** enquanto as médias anuais **não pareadas** da Gold 03a subiram de 7,0362→7,3423→7,3967, as variações médias dos **RAs pareados** nas duas transições foram levemente negativas. Isso pode decorrer de composição das populações, disponibilidade do indicador e diferenças metodológicas; **não** é prova de impacto do projeto ou de piora universal. As médias pareadas de 2022→2023 e de 2023→2024 abrangem **coortes distintas** e não devem ser encadeadas como a evolução de um mesmo grupo.
+
+O screenshot tem colunas finais cortadas à direita; **ainda faltam os valores de `pares_inde_diminuiu`, `pares_inde_igual` e das três contagens de inconsistências** para encerrar a validação integral da 03c. Não inventar essas contagens; inspecionar pelo SQL Editor posteriormente.
+
+**Próxima entrega:** [`03d_gold_inde_coorte_fixa.sql`](../../sql/03d_gold_inde_coorte_fixa.sql) propõe uma coorte **fixa** de RAs observados em 2022, 2023 e 2024 (esperado: 468), filtrando notas de INDE válidas em **todos os três anos** para comparar médias/variações. A visão é agregada e restrita a 2022–2024. Assim testamos se o sinal da variação persiste quando o universo é mantido constante. Não usar a ausência do aluno em um ano como sinônimo de evasão.
