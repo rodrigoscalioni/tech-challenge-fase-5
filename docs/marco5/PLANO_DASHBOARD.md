@@ -1,6 +1,6 @@
 # Dashboard executivo — Passos Mágicos
 
-**Status (12/12/2026):** dashboard criado no Databricks; três primeiras páginas montadas. Na quarta, gráficos de IEG/IAA da população anual (03a) e de INDE/IEG/IAA da coorte de 434 (03f) montados no Canvas e conferidos visualmente. Consulta 03g de sensibilidade e trajetórias individuais agregadas preparada no GitHub, ainda não executada. Revisão final de privacidade, filtros e publicação pendente.
+**Status após revisão funcional (dezembro/2026):** quatro páginas montadas e principais visualizações conferidas com os resultados Gold 03a–03h. A publicação foi **retirada do escopo imediato por decisão do responsável**: imagens já foram compartilhadas e foram suficientes. Próxima etapa: configurar e testar o Genie dedicado, sem disponibilizar dados individuais. Permanecem pendentes a verificação de comparabilidade temporal do IAA, a auditoria final das colunas cortadas de 03c e a revisão de permissões caso futuramente haja compartilhamento interativo.
 
 ## Objetivo
 
@@ -135,4 +135,21 @@ Arquivo enviado pelo operador: `03h_gold_resumo_inde_estavel.csv`, com uma únic
 
 **Aceite dos cálculos:** uma linha, somente limite 0,50, todas as contagens reconciliadas com 03g; (62 + 31 = 93), (39 + 37 - 14 = 62). O indicador de aumento em qualquer uma das dimensões (66,67%) **não implica melhora média**, pois as médias das variações individuais são negativas nos dois indicadores. A classe de INDE estável é definida pela **amplitude máxima nos três anos**; IEG/IAA aumentaram se 2024 > 2022.
 
-**Próximo passo visual:** adicionar como dataset exclusivamente `workspace.passos_magicos.gold_resumo_inde_estavel`, depois criar cartão/destaque 66,67% (62 de 93), acompanhado de um quadro compacto com as variações médias negativas, para evitar leitura seletiva. **Privacidade:** publicar somente após verificação de permissões das views e políticas de compartilhamento, especialmente as permissões herdadas para ler Silver. Não conectar 03g (diagnóstico detalhado) nem expor RAs.
+**Entregue no Canvas:** dataset `workspace.passos_magicos.gold_resumo_inde_estavel` conectado; cartão 66,67% (62 de 93) e texto metodológico lado a lado, com médias negativas IEG −0,4640 e IAA −0,1633. Confirmado no painel: visual Counter, dataset `gold_resumo_inde_estavel`, campo AVG(pct_ao_menos_um_aumentou) (média válida pois há uma linha). **Privacidade:** publicar somente após verificação de permissões das views e políticas de compartilhamento, especialmente as permissões herdadas para ler Silver. Não conectar 03g (diagnóstico detalhado) nem expor RAs.
+
+## Revisão das quatro páginas — evidências observadas e pendências
+
+Os prints de conferência do Databricks foram validados no chat (não versionar prints que possam trazer acesso ou informações privadas). A revisão atesta os **principais indicadores e interações inspecionados**, não um teste exaustivo de todas as combinações de filtros.
+
+| Página | Componentes conferidos | Resultado |
+|---|---|---|
+| 1. Visão Geral | Quatro cartões 2025; série INDE 2022–2025; tooltip de 2024 com INDE 7,3967 e 1.054 válidos; cobertura das disciplinas (Inglês em 2025: 476/1.062 = 44,82%) | Aprovada nos testes executados |
+| 2. Fases de Aprendizagem | Dataset Gold por fase, dois gráficos sincronizados por seletor de ano; opção All removida; filtro não altera Visão Geral. Em 2024, ALFA 196/196 INDE válido, Fase 2 185/185. Fases 8 e 9: 64 e 38 registros sem INDE, omitidas apenas do gráfico de médias; nota explicativa adicionada | Aprovada nos testes executados |
+| 3. Trajetória dos Estudantes | Duas linhas e dois cartões de variação: média geral +0,3605 vs coorte fixa −0,0025 (2022–2024). Tooltips 2024: geral 7,3967 (N 1.054) e coorte 7,3762 (N 434). Tabela de composição com seis linhas | Aprovada nos testes executados |
+| 4. Desenvolvimento Além das Notas | IEG e IAA anuais; três indicadores da coorte fixa. Tooltip de 2023: N 434, INDE 7,3493, IEG 8,7346, IAA 6,7509. Cartão 66,67% confere AVG(pct_ao_menos_um_aumentou) da Gold 03h, em linha com explicação 62 de 93 e médias negativas | Aprovada nos testes executados |
+
+**Interpretação:** não alegar que faltas no INDE representam zero; reconhecer que os denominadores e a composição variam entre anos. A oscilação do IAA em 2023 não demonstra mudança socioemocional sem verificar a equivalência de metodologia e escala. A categoria de INDE “estável” (amplitude até 0,50) é uma convenção analítica da investigação.
+
+**Governança:** não publicar o dashboard por enquanto, a pedido do responsável. Imagens foram suficientes para compartilhamento informal. Se algum dia houver publicação ou acesso interativo, avaliar ACLs e privilégios das views Gold, segurança dos datasets e supressão de pequenas células antes. A visão de diagnóstico 03g **não** deve estar disponível ao Genie nem a usuários do dashboard.
+
+**Próxima etapa:** criar ou configurar espaço Genie **dedicado** usando apenas views Gold agregadas aprovadas (não confundir com Genie Code que edita visualizações no dashboard). Testar pelo menos cinco perguntas, incluindo perguntas sobre contagens, coberturas, médias, coorte e restrições de vínculo em 2025. Confrontar respostas com SQL de referência e registrar resultados sem expor estudantes individuais.
