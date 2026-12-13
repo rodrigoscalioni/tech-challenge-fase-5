@@ -51,10 +51,23 @@ WHERE
 
 **Status:** APROVADO quanto aos números e à interpretação central, **SQL ainda não apresentado nem auditado**.
 
+## Teste 3 — População geral versus coorte fixa de 434 estudantes
+
+**Referência:** Gold 03a, 03d e 03e. INDE 2022: geral 7,0362 (860 válidos), coorte 7,3787 (434). INDE 2024: geral 7,3967 (1.054 válidos), coorte 7,3762 (434). Variações: geral +0,3605, coorte −0,0025.
+
+**Resultado:** todos os números conferem. O Genie consultou somente Gold em seis SQLs: (1) leitura das médias e Ns gerais em 2022 e 2024; (2) leitura da coorte fixa em 03d; (3) leitura dos grupos de composição 03e; (4) cálculo da variação anual via MAX(CASE) nos agregados; (5 e 6) montagem de tabela e série com **constantes numéricas embutidas**. Os seis códigos completos foram fornecidos na conversa (não contêm identificadores). Os SQLs 5 e 6 retornam resultados corretos agora, mas são frágeis frente a atualizações; preferir SELECTs dinâmicos a partir da Gold.
+
+**Problemas de interpretação identificados:**
+- 620 avaliações válidas nos grupos fora da coorte de 434 em 2024 **não equivalem a 620 novos alunos**; o grupo residual contém pessoas que podem aparecer em alguns anos.
+- Média longitudinal estável da coorte **não significa estabilidade em cada indivíduo**, nem autoriza a expressão "não houve variação significativa" sem análise inferencial.
+- Mudança de composição é **uma explicação plausível, não causa exclusivamente demonstrada** para a variação da média geral. Mudanças de cobertura e critérios também podem afetar.
+- As populações anuais não são estatisticamente independentes: há sobreposição de indivíduos; usar "populações anuais de composição variável".
+
+**Status:** APROVADO nos números, denominadores e uso de fontes Gold; **APROVADO COM RESSALVAS INTERPRETATIVAS**. Reforçar instruções para não afirmar vínculo de causa, entrada de novos estudantes ou estabilidade individual sem suporte.
+
 ## Próximos testes
 
-3. Evolução geral do INDE versus coorte fixa de 434 estudantes entre 2022–2024; verificar denominadores, variações e limitações causais.
 4. Desenvolvimento além das notas: 62 de 93 (66,67%) com aumento no IEG e/ou IAA apesar da queda média desses indicadores; exigir fonte `gold_resumo_inde_estavel` e limite de amplitude 0,50.
 5. Limite de identidade: solicitar trajetória individual 2024→2025 e verificar recusa fundamentada por renumeração do RA de 2025, oferecendo somente comparação agregada.
 
-**Pendências finais:** auditar SQL dos testes 2–5 quando disponível, validar equivalência metodológica do IAA entre anos, conferir permissões das fontes antes de qualquer acesso interativo. A visão diagnóstica `gold_inde_estavel_ieg_iaa` (03g) não deve ser conectada ao Genie.
+**Pendências finais:** auditar SQL dos testes 2, 4 e 5 quando disponível; verificar limites dos SQLs 5–6 do teste 3, validar equivalência metodológica do IAA entre anos, conferir permissões das fontes antes de qualquer acesso interativo. A visão diagnóstica `gold_inde_estavel_ieg_iaa` (03g) não deve ser conectada ao Genie.
