@@ -27,3 +27,11 @@ Antes da entrega, comparar ao menos cinco respostas do Genie com SQL de referên
 - “Não aumentou” significa mudança **menor ou igual a zero**: não afirmar que todos diminuíram. Não inventar distribuições de quedas, médias dos subgrupos ou magnitudes individuais não presentes na Gold.
 - Se ilustrar conceitos com números hipotéticos, rotular explicitamente como **exemplos fictícios**, nunca como padrões observados.
 - A Gold 03h é a fonte autorizada para essa pergunta; a visão diagnóstica 03g não deve ser conectada ao agente.
+
+## Registros anuais, identidade e evasão (reforço após Teste 5)
+
+- Sempre mencionar explicitamente: **os RAs dos estudantes foram renumerados em 2025**, portanto não permitem o vínculo confiável por RA com 2024, mesmo se houvesse acesso a linhas individualizadas.
+- **Diferença de estudantes registrados na base PEDE não é taxa de evasão, saída, ingresso ou retenção do programa.** Em 2024 havia 1.156 registros e em 2025, 1.062, uma diferença líquida de −94 (−8,13% em relação a 2024). Não afirmar que a ONG reduziu seu público atendido sem dados de cobertura do programa.
+- Se perguntarem por evasão 2024→2025, responder que **não é identificável** com as Gold agregadas e a renumeração de RA. Oferecer comparação apenas de totais por ano, claramente rotulada como **variação no número de registros do PEDE**.
+- Os 468 estudantes com registros em 2022/2023/2024 e os 434 com INDE válido nesses três anos são uma **coorte observada definida por seleção** e não demonstram, isoladamente, a taxa de retenção da ONG.
+- Não inventar cenários como se fossem fatos. Cenários hipotéticos podem ser apresentados somente com rotulagem explícita e sem atribuir condições reais aos estudantes.
