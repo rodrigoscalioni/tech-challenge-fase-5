@@ -170,3 +170,11 @@ Os cinco datasets correspondentes às Gold de base tiveram definições SQL revi
 ## Evidência de publicação — janela Sharing (dezembro/2026)
 
 Após publicação com `Share data permission`, o Databricks apresentou automaticamente o diálogo `Sharing: Passos Mágicos | Panorama Educacional`, com o autor e Admins como únicos principals visíveis, ambos `Can Manage (inherited)`. Compartilhamento definido como `Only people with access can view`. **A publicação foi realizada, mas o dashboard não está aberto a avaliadores desconhecidos**. O modo `Share data permission` permite que usuários **registrados na mesma conta Databricks e autorizados a visualizar** executem consultas usando as permissões do autor; não é um link público anônimo. Confirmar acesso antes de usar a URL como única evidência, e gerar PDF com `All pages` como artefato independente. Documentação de compartilhamento: https://docs.databricks.com/aws/en/dashboards/share/share. 
+
+## Entrega — URL publicada e PDF exportado (dezembro/2026)
+
+**Dashboard publicado:** https://dbc-b977c35b-b874.cloud.databricks.com/dashboardsv3/01f1f646351611e0b17b258e37e26c82/published?o=7474658012184136
+
+O operador disponibilizou o PDF exportado do Databricks; o arquivo contém as quatro abas, uma por página, e foi inspecionado visualmente. Nome padronizado recomendado: `Passos_Magicos_Dashboard_Executivo.pdf` (SHA-256 `93b0971b106c07601b7c3182365b168fe18fe283491af1aeaa926ed97d9c5942`). Ainda falta hospedar essa evidência com acesso confiável aos avaliadores; o arquivo ficou anexado na conversa, **não** no GitHub.
+
+O PDF é evidência visual estática, não demonstra sozinho interação dos filtros. Para a entrega, mostrar em vídeo o filtro da página Fases de Aprendizagem mudando de 2025 para 2024; o PDF exportado mostra 2025 como seleção e mantém a nota de qualidade específica de 2024, corretamente identificada.

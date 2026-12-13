@@ -16,11 +16,11 @@ Documentação Gold: https://github.com/rodrigoscalioni/tech-challenge-fase-5/bl
 Evidências visuais de execução/qualidade: [PENDENTE — INSERIR LINK]
 
 3. DASHBOARD EXECUTIVO AI/BI
-Publicado: SIM, mas com acesso restrito ao autor e administradores; URL ainda pendente.
+Publicado: SIM, acesso restrito ao autor e administradores (sem acesso anonimo).
 Planejamento e validação: https://github.com/rodrigoscalioni/tech-challenge-fase-5/blob/main/docs/marco5/PLANO_DASHBOARD.md
 Evidências das 4 abas e filtro funcional: [PENDENTE — INSERIR LINK]
-Link da versão PUBLICADA no Databricks (somente se houver acesso autorizado): [PENDENTE — INSERIR LINK]
-PDF de todas as abas do dashboard (evidência independente): [PENDENTE — INSERIR LINK]
+Link da versão PUBLICADA no Databricks (somente com acesso autorizado): https://dbc-b977c35b-b874.cloud.databricks.com/dashboardsv3/01f1f646351611e0b17b258e37e26c82/published?o=7474658012184136
+PDF de todas as abas do dashboard (4 paginas): ARQUIVO GERADO E CONFERIDO — Passos_Magicos_Dashboard_Executivo.pdf; [PENDENTE — HOSPEDAR PDF E INSERIR URL EXTERNA]
 A publicação não oferece acesso anônimo automático; validar permissões antes de informar o link como evidência.
 
 4. GENIE CONFIGURADO

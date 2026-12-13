@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | 1 | Repositório GitHub: ingestão, preparação, análise e decisões técnicas | Código e documentação disponíveis | [README](https://github.com/rodrigoscalioni/tech-challenge-fase-5), [ingestão](../scripts/exportar_excel.py), [notebooks](../notebooks/), [SQL](../sql/), [decisões](../docs/decisoes.md) | Revisar apresentação do README, links e instruções end-to-end; conferir privacidade |
 | 2 | Camada analítica Databricks, métricas e qualidade | Bronze/Silver/Gold desenvolvidas e conciliadas | [Marco Bronze](../docs/MARCO2_INGESTAO_BRONZE.md), [Contrato Silver](../docs/marco3/CONTRATO_SILVER.md), [Gold](../docs/marco4/PLANO_GOLD.md), [SQL](../sql/) | Adicionar capturas sem dados pessoais de catálogo, contagens, regras e validações executadas |
-| 3 | AI/BI Dashboard executivo com filtros | Quatro abas implementadas; **versão publicada (janela de compartilhamento exibida em 12/12/2026), acesso restrito ao autor e administradores** | [Plano/revisão das quatro abas](../docs/marco5/PLANO_DASHBOARD.md) | Verificar permissões e agregados; publicar somente com acesso controlado; exportar PDF das 4 abas; capturar filtro funcional 2024/2025 e conferir link com leitor autorizado |
+| 3 | AI/BI Dashboard executivo com filtros | **Publicado** com quatro abas e `Share data permission`; PDF de 4 páginas recebido e conferido; acesso web restrito | [Dashboard publicado](https://dbc-b977c35b-b874.cloud.databricks.com/dashboardsv3/01f1f646351611e0b17b258e37e26c82/published?o=7474658012184136), [Plano e revisão](../docs/marco5/PLANO_DASHBOARD.md) | Hospedar PDF `Passos_Magicos_Dashboard_Executivo.pdf` num link permanente para avaliadores; capturar filtro 2024/2025 em vídeo; não presumir acesso externo pelo URL Databricks |
 | 4 | Genie configurado: contexto, perguntas e testes | Agente configurado com **6 Gold aprovadas** e 0 conectores (captura validada no chat) | [Regras semânticas](../genie/instrucoes_semanticas.md), [registro de avaliação](../genie/validacao_respostas.md) | Salvar captura do Resources (nomes das seis fontes), Instructions e perguntas sugeridas; link somente se acessível |
 | 5 | Genie validado: ≥5 perguntas com SQL e divergências | Cinco testes + retestes executados; principais valores conciliados e ressalvas documentadas | [Benchmark e SQLs conferidos](../genie/validacao_respostas.md) | Consolidar tabela comparativa pergunta × Gold de referência × resultado × divergência; anexar capturas seguras da interface |
 | 6 | Apresentação gerencial PPT ou PDF | Pendente como artefato final | [Roteiro sugerido](../apresentacao/ROTEIRO_APRESENTACAO.md) | Produzir PPT/PDF com storytelling, métricas, recomendações, limitações e capturas reais |
@@ -50,3 +50,11 @@ Salvar, de preferência, em pasta `evidencias/` no repositório com arquivos de 
 3. Gravar demonstração de até 5 minutos com pelo menos um integrante do grupo.
 4. Hospedar PPT/PDF e vídeo em endereços acessíveis; revisar README e privacidade.
 5. Preencher TXT final, verificar todos os links e submeter.
+
+## Evidência do dashboard recebida (dezembro/2026)
+
+- **Link publicado**: https://dbc-b977c35b-b874.cloud.databricks.com/dashboardsv3/01f1f646351611e0b17b258e37e26c82/published?o=7474658012184136
+- **PDF exportado do Databricks**: arquivo recebido `download_dashboar.pdf`, renomeado para `Passos_Magicos_Dashboard_Executivo.pdf` para a entrega. Validado localmente: **4 páginas**, com conteúdo e gráficos visíveis nas quatro abas.
+- **Páginas do PDF**: 1 — Visão Geral; 2 — Fases de Aprendizagem (filtro 2025 no PDF; a interação 2024 será evidenciada no vídeo); 3 — Trajetória dos Estudantes; 4 — Desenvolvimento Além das Notas.
+- **Integridade do arquivo**: SHA-256 `93b0971b106c07601b7c3182365b168fe18fe283491af1aeaa926ed97d9c5942`.
+- **Atenção**: o PDF está disponível como arquivo na conversa ChatGPT, mas **não foi enviado ao GitHub nem hospedado em URL permanente**. É necessário fazer o upload para o repositório ou armazenamento compartilhado e preencher sua URL no TXT. Não apresentar `sandbox:/mnt/data/` como link permanente do entregável.
