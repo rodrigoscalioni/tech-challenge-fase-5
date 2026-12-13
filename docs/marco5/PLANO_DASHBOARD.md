@@ -175,6 +175,6 @@ Após publicação com `Share data permission`, o Databricks apresentou automati
 
 **Dashboard publicado:** https://dbc-b977c35b-b874.cloud.databricks.com/dashboardsv3/01f1f646351611e0b17b258e37e26c82/published?o=7474658012184136
 
-O operador disponibilizou o PDF exportado do Databricks; o arquivo contém as quatro abas, uma por página, e foi inspecionado visualmente. Nome padronizado recomendado: `Passos_Magicos_Dashboard_Executivo.pdf` (SHA-256 `93b0971b106c07601b7c3182365b168fe18fe283491af1aeaa926ed97d9c5942`). Ainda falta hospedar essa evidência com acesso confiável aos avaliadores; o arquivo ficou anexado na conversa, **não** no GitHub.
+O operador disponibilizou o PDF exportado do Databricks; o arquivo contém as quatro abas, uma por página, e foi inspecionado visualmente. Nome padronizado recomendado: `Passos_Magicos_Dashboard_Executivo.pdf` (SHA-256 `93b0971b106c07601b7c3182365b168fe18fe283491af1aeaa926ed97d9c5942`). **Evidência hospedada no GitHub:** [Passos_Magicos_Dashboard_Executivo.pdf](../../dashboard/Passos_Magicos_Dashboard_Executivo.pdf), com o conteúdo original preservado.
 
 O PDF é evidência visual estática, não demonstra sozinho interação dos filtros. Para a entrega, mostrar em vídeo o filtro da página Fases de Aprendizagem mudando de 2025 para 2024; o PDF exportado mostra 2025 como seleção e mantém a nota de qualidade específica de 2024, corretamente identificada.

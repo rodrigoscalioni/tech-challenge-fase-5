@@ -13,6 +13,6 @@
 
 **Fontes:** sete datasets do dashboard foram revisados; derivam de seis views Gold agregadas aprovadas, e nenhuma consulta do dashboard utiliza diretamente Bronze, Silver ou a Gold diagnóstica 03g.
 
-**Evidência PDF:** exportação completa de quatro páginas recebida e validada na conversa; nome `Passos_Magicos_Dashboard_Executivo.pdf`, **hospedagem permanente ainda pendente**. O vídeo demonstrará o filtro em uso. Não versionar nenhuma imagem com dados individuais, tokens ou dados pessoais.
+**Evidência PDF:** [consultar o dashboard completo em PDF](./Passos_Magicos_Dashboard_Executivo.pdf), quatro páginas exportadas do Databricks, conferidas e hospedadas no GitHub. O vídeo demonstrará o filtro em uso. Não versionar nenhuma imagem com dados individuais, tokens ou dados pessoais.
 
 Documentação detalhada: [plano e conferências](../docs/marco5/PLANO_DASHBOARD.md). Lista final de links: [modelo de TXT](../entrega/MODELO_LINKS_ENTREGA.txt).
