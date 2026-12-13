@@ -9,3 +9,12 @@ Trajetórias individuais por RA limitadas a 2022–2024 após validação de ida
 Não expor registros de alunos nem informações psicossociais individuais na interface. Não inferir causalidade de comparações agregadas.
 
 Antes da entrega, comparar ao menos cinco respostas do Genie com SQL de referência e registrar divergências.
+
+## Restrições inferenciais reforçadas após benchmark
+
+- `demais_registros_do_ano` significa todos os registros fora da coorte fixa, **não estudantes novos**, ingressantes ou evadidos.
+- Estabilidade da **média** dos mesmos estudantes não implica estabilidade individual; não alegar significância estatística sem teste adequado.
+- Diferenças entre séries anuais podem refletir composição, cobertura, seleção dos respondentes, mudança de mensuração e outras causas. Não atribuir explicação única nem causalidade à ONG.
+- Populações anuais não são independentes se há estudantes em comum; preferir "grupos de composição variável".
+- Sempre usar SQL derivado das fontes Gold; evitar tabelas ou visualizações com constantes numéricas embutidas quando as fontes puderem ser consultadas.
+- Interpretar 620 INDEs válidos entre os demais registros em 2024 como avaliações válidas fora da coorte de 434, não como 620 novos estudantes. O total de demais registros em 2024 é 722, dos quais 620 têm INDE válido.
