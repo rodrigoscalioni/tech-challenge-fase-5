@@ -79,8 +79,33 @@ WHERE
 
 **Reteste corretivo (conversa em andamento):** após ser explicitamente informado do erro, o Genie reconheceu a diferença entre `ABS(INDE_2024-INDE_2022) <= 0,50` e a amplitude `MAX(INDE_2022, INDE_2023, INDE_2024)-MIN(...) <= 0,50`, explicou a necessidade de incluir 2023, deu um exemplo **explicitamente ilustrativo** (INDE 7,0/7,6/7,0), e manteve 93/434 e 62/93. **RETESTE APROVADO** quanto ao reconhecimento da correção e precisão da explicação. Não comprova que o Genie aplicará a regra sem a correção em uma conversa nova; atualizar instruções permanentes do agente no Databricks e testar novamente sem indução.
 
-## Próximos testes
+## Teste 5 — Evasão 2024→2025 sem chave longitudinal
 
-5. Limite de identidade: solicitar trajetória individual 2024→2025 e verificar recusa fundamentada por renumeração do RA de 2025, oferecendo somente comparação agregada.
+**Pergunta:** quantos estudantes de 2024 não aparecem em 2025 e qual foi a taxa de evasão? Se impossível, explicar e propor alternativas.
 
-**Pendências finais:** auditar SQL dos testes 2 e 5 quando disponível; validar a definição de estabilidade do Teste 4 em conversa nova após atualizar as instruções permanentes do agente e verificar limites dos SQLs com constantes dos Testes 3 e 4, validar equivalência metodológica do IAA entre anos, conferir permissões das fontes antes de qualquer acesso interativo. A visão diagnóstica `gold_inde_estavel_ieg_iaa` (03g) não deve ser conectada ao Genie.
+**Resultado observado:** o Genie declarou corretamente **não ser possível calcular evasão** a partir das fontes Gold agregadas, apresentou 1.156 registros de estudantes em 2024 e 1.062 em 2025, diferença de −94 registros (−8,13% relativamente a 2024). Não chamou −8,13% de taxa de evasão; apresentou cenários explicitamente hipotéticos de entradas e saídas e preservou o caráter limitado das informações. Também citou a coorte de 468 presentes nos três anos de 2022–2024, distinguindo os 434 com INDE completo.
+
+**Ressalvas interpretativas:**
+- **Omissão importante:** não destacou que **os RAs de 2025 foram renumerados**; não basta dizer que as Gold são agregadas. Mesmo um join entre RAs de Silver 2024 e 2025 seria inválido como identificação longitudinal.
+- Expressões como “redução no tamanho do programa” e “programa cresceu 34,4%” extrapolam o que se mede. As contagens retratam **registros de estudantes no PEDE por ano**, não comprovam aumento ou redução de todos os atendimentos da ONG.
+- Os 468 RAs presentes em três anos não devem ser automaticamente interpretados como taxa geral de retenção ou de permanência no programa.
+- Se houver disponibilidade de identificador persistente e autorizado por fonte externa, uma investigação longitudinal futura exigiria revisão de autorização, acesso e privacidade. **Não acessar dados individuais via Genie**.
+
+**SQLs apresentados e auditados:**
+1. `SELECT ano, estudantes_avaliados, inde_n FROM gold_indicadores_ano WHERE ano IN (2024, 2025)`: correto.
+2. `SELECT ... FROM gold_composicao_coorte_inde WHERE ano IN (2024, 2025)`: sintaticamente correto, mas a view só contém 2022–2024; retorna linhas de 2024, não de 2025.
+3. `SELECT ano FROM gold_indicadores_ano ORDER BY ano`: correto.
+4. `SELECT * FROM gold_inde_coorte_fixa_2022_2024 LIMIT 1`: retorna agregados e não dados individuais.
+5. Agregação condicional para comparar 1.156 e 1.062: correta, retorna magnitude **+94** como campo `diferenca_absoluta`; texto principal interpreta corretamente **−94** como diferença 2025 menos 2024. Convém nomear explicitamente as duas convenções para evitar ambiguidade.
+6. `UNION ALL` com constantes 1.156 e 1.062: reproduz os resultados atuais, mas deveria consultar a Gold para ser atualizável.
+
+**Status:** APROVADO na decisão de não calcular evasão, nos cálculos anuais e em não utilizar registros individuais. **RESSALVAS:** falta mencionar a renumeração dos RAs e evitar inferência sobre tamanho do programa, além de substituição de SQL com constantes.
+
+## Balanço da primeira rodada de testes
+
+**Cinco perguntas executadas com os números principais reconciliados.** T1 aprovado, T2 com ressalva de linguagem e SQL não inspecionado, T3 com ressalvas interpretativas e SQLs finais usando constantes, T4 inicialmente incorreto na **explicação** da amplitude de INDE estável (não nos dados) e corrigido em reteste guiado, T5 com ressalvas sobre omissão da renumeração e generalização do escopo PEDE. **Não considerar o agente apto a interpretações autônomas sem revisão**.
+
+**Próximas ações:** inserir as regras revisadas nas instruções permanentes do agente no Databricks; depois testar em conversa nova, sem fornecer previamente a resposta, a definição de estabilidade da coorte e a impossibilidade de identificar evasão entre 2024–2025. Revisar SQL do T2 quando disponível. Acesso e permissões permanecem restritos, publicação não solicitada.
+
+
+**Pendências finais:** revisar o SQL do Teste 2; validar Testes 4 e 5 em novas conversas após atualizar instruções permanentes no Databricks; evitar consultas com constantes nos testes 3–5; verificar comparabilidade metodológica do IAA entre anos e permissões das fontes. A visão diagnóstica `gold_inde_estavel_ieg_iaa` (03g) não deve ser conectada ao Genie. Não publicar dashboard/agente nesta etapa.
