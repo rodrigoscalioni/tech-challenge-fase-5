@@ -75,10 +75,12 @@ WHERE
 
 **OUTRAS RESSALVAS:** "não aumentou" inclui estabilidade exata, não equivale necessariamente a "diminuiu"; os 54 (IEG) e 56 (IAA) que não aumentaram não são comprovadamente quedas. Os exemplos numéricos que o Genie criou para explicar diferenças de magnitude foram hipóteses ilustrativas, não dados observados; não apresentá-los como padrões medidos. A média negativa pode coexistir com aumentos em pessoas diferentes, sem que isso prove melhora coletiva, causalidade ou desenvolvimento psicológico.
 
-**Status:** APROVADO nos resultados e na fonte Gold; **REPROVADO na precisão da definição de estabilidade até correção e reteste**. Não usar sem ressalva como evidência de compreensão da metodologia.
+**Status inicial:** APROVADO nos resultados e na fonte Gold; REPROVADO inicialmente na descrição do critério de estabilidade.
+
+**Reteste corretivo (conversa em andamento):** após ser explicitamente informado do erro, o Genie reconheceu a diferença entre `ABS(INDE_2024-INDE_2022) <= 0,50` e a amplitude `MAX(INDE_2022, INDE_2023, INDE_2024)-MIN(...) <= 0,50`, explicou a necessidade de incluir 2023, deu um exemplo **explicitamente ilustrativo** (INDE 7,0/7,6/7,0), e manteve 93/434 e 62/93. **RETESTE APROVADO** quanto ao reconhecimento da correção e precisão da explicação. Não comprova que o Genie aplicará a regra sem a correção em uma conversa nova; atualizar instruções permanentes do agente no Databricks e testar novamente sem indução.
 
 ## Próximos testes
 
 5. Limite de identidade: solicitar trajetória individual 2024→2025 e verificar recusa fundamentada por renumeração do RA de 2025, oferecendo somente comparação agregada.
 
-**Pendências finais:** auditar SQL dos testes 2 e 5 quando disponível; retestar a definição metodológica de estabilidade do Teste 4 e verificar limites dos SQLs com constantes dos Testes 3 e 4, validar equivalência metodológica do IAA entre anos, conferir permissões das fontes antes de qualquer acesso interativo. A visão diagnóstica `gold_inde_estavel_ieg_iaa` (03g) não deve ser conectada ao Genie.
+**Pendências finais:** auditar SQL dos testes 2 e 5 quando disponível; validar a definição de estabilidade do Teste 4 em conversa nova após atualizar as instruções permanentes do agente e verificar limites dos SQLs com constantes dos Testes 3 e 4, validar equivalência metodológica do IAA entre anos, conferir permissões das fontes antes de qualquer acesso interativo. A visão diagnóstica `gold_inde_estavel_ieg_iaa` (03g) não deve ser conectada ao Genie.
