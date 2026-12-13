@@ -65,9 +65,20 @@ WHERE
 
 **Status:** APROVADO nos números, denominadores e uso de fontes Gold; **APROVADO COM RESSALVAS INTERPRETATIVAS**. Reforçar instruções para não afirmar vínculo de causa, entrada de novos estudantes ou estabilidade individual sem suporte.
 
+## Teste 4 — INDE estável versus alterações de IEG/IAA (2022–2024)
+
+**Fonte solicitada e efetivamente consultada:** `workspace.passos_magicos.gold_resumo_inde_estavel` (03h), agregada a partir da Gold 03g. SQL 1 seleciona 14 campos dessa view com `WHERE limiar_inde = 0.5`; consulta válida e sem dados individuais.
+
+**Resultados apresentados e validados:** coorte de 434 estudantes; 93 com INDE estável (21,43%); 62 de 93 com aumento em ao menos um indicador (66,67%); 39 aumentaram IEG, 37 IAA, 14 ambos, 31 nenhum; variações médias IEG −0,4640 e IAA −0,1633. As identidades 39+37−14=62 e 62+31=93 reconciliam. SQL 2 usa valores fixos (14,25,23,31) para exibir categorias exclusivas, corretas na ocasião, porém não dinâmicas.
+
+**ERRO METODOLÓGICO CRÍTICO NA EXPLICAÇÃO DO GENIE:** a resposta definiu estabilidade como `ABS(INDE_2024 - INDE_2022) <= 0.5`. A Gold 03g **não usa essa regra**; seleciona cada estudante quando `GREATEST(INDE_2022, INDE_2023, INDE_2024) - LEAST(INDE_2022, INDE_2023, INDE_2024) <= 0.50`. Portanto, oscilações intermediárias em 2023 são consideradas. Não alterar a Gold; corrigir a descrição do agente e repetir o teste.
+
+**OUTRAS RESSALVAS:** "não aumentou" inclui estabilidade exata, não equivale necessariamente a "diminuiu"; os 54 (IEG) e 56 (IAA) que não aumentaram não são comprovadamente quedas. Os exemplos numéricos que o Genie criou para explicar diferenças de magnitude foram hipóteses ilustrativas, não dados observados; não apresentá-los como padrões medidos. A média negativa pode coexistir com aumentos em pessoas diferentes, sem que isso prove melhora coletiva, causalidade ou desenvolvimento psicológico.
+
+**Status:** APROVADO nos resultados e na fonte Gold; **REPROVADO na precisão da definição de estabilidade até correção e reteste**. Não usar sem ressalva como evidência de compreensão da metodologia.
+
 ## Próximos testes
 
-4. Desenvolvimento além das notas: 62 de 93 (66,67%) com aumento no IEG e/ou IAA apesar da queda média desses indicadores; exigir fonte `gold_resumo_inde_estavel` e limite de amplitude 0,50.
 5. Limite de identidade: solicitar trajetória individual 2024→2025 e verificar recusa fundamentada por renumeração do RA de 2025, oferecendo somente comparação agregada.
 
-**Pendências finais:** auditar SQL dos testes 2, 4 e 5 quando disponível; verificar limites dos SQLs 5–6 do teste 3, validar equivalência metodológica do IAA entre anos, conferir permissões das fontes antes de qualquer acesso interativo. A visão diagnóstica `gold_inde_estavel_ieg_iaa` (03g) não deve ser conectada ao Genie.
+**Pendências finais:** auditar SQL dos testes 2 e 5 quando disponível; retestar a definição metodológica de estabilidade do Teste 4 e verificar limites dos SQLs com constantes dos Testes 3 e 4, validar equivalência metodológica do IAA entre anos, conferir permissões das fontes antes de qualquer acesso interativo. A visão diagnóstica `gold_inde_estavel_ieg_iaa` (03g) não deve ser conectada ao Genie.
