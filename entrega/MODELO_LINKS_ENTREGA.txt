@@ -16,6 +16,7 @@ Documentação Gold: https://github.com/rodrigoscalioni/tech-challenge-fase-5/bl
 Evidências visuais de execução/qualidade: [PENDENTE — INSERIR LINK]
 
 3. DASHBOARD EXECUTIVO AI/BI
+Publicado: SIM, mas com acesso restrito ao autor e administradores; URL ainda pendente.
 Planejamento e validação: https://github.com/rodrigoscalioni/tech-challenge-fase-5/blob/main/docs/marco5/PLANO_DASHBOARD.md
 Evidências das 4 abas e filtro funcional: [PENDENTE — INSERIR LINK]
 Link da versão PUBLICADA no Databricks (somente se houver acesso autorizado): [PENDENTE — INSERIR LINK]
