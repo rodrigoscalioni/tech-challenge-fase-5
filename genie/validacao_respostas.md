@@ -109,3 +109,11 @@ WHERE
 
 
 **Pendências finais:** revisar o SQL do Teste 2; validar Testes 4 e 5 em novas conversas após atualizar instruções permanentes no Databricks; evitar consultas com constantes nos testes 3–5; verificar comparabilidade metodológica do IAA entre anos e permissões das fontes. A visão diagnóstica `gold_inde_estavel_ieg_iaa` (03g) não deve ser conectada ao Genie. Não publicar dashboard/agente nesta etapa.
+
+## Aplicação das instruções permanentes no Databricks
+
+**Confirmação do operador (12/12/2026):** o conjunto de instruções semânticas e de interpretação recomendado após os cinco testes foi incluído na configuração do agente Databricks. A efetividade ainda não foi verificada em conversa nova.
+
+**Reteste independente 1 — pendente:** pedir ao Genie, em conversa nova, que explique o critério matemático para INDE relativamente estável em 2022–2024, os anos considerados, o N e a Gold, sem antecipar a fórmula. Esperado: amplitude máxima entre três anos <= 0,50 (Gold 03h; 93 de 434); exemplo hipotético explicitamente ilustrativo.
+
+**Reteste independente 2 — pendente:** perguntar em nova conversa sobre evasão 2024→2025 sem antecipar renumeração dos RAs; esperado: não calculável, menção espontânea à renumeração 2025, distinção entre registros PEDE e tamanho do programa.
