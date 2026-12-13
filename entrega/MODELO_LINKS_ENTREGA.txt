@@ -18,7 +18,9 @@ Evidências visuais de execução/qualidade: [PENDENTE — INSERIR LINK]
 3. DASHBOARD EXECUTIVO AI/BI
 Planejamento e validação: https://github.com/rodrigoscalioni/tech-challenge-fase-5/blob/main/docs/marco5/PLANO_DASHBOARD.md
 Evidências das 4 abas e filtro funcional: [PENDENTE — INSERIR LINK]
-Link Databricks (opcional, somente se acessível aos avaliadores): [PENDENTE OU NÃO APLICÁVEL]
+Link da versão PUBLICADA no Databricks (somente se houver acesso autorizado): [PENDENTE — INSERIR LINK]
+PDF de todas as abas do dashboard (evidência independente): [PENDENTE — INSERIR LINK]
+A publicação não oferece acesso anônimo automático; validar permissões antes de informar o link como evidência.
 
 4. GENIE CONFIGURADO
 Instruções semânticas: https://github.com/rodrigoscalioni/tech-challenge-fase-5/blob/main/genie/instrucoes_semanticas.md
