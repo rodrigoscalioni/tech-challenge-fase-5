@@ -35,3 +35,11 @@ Antes da entrega, comparar ao menos cinco respostas do Genie com SQL de referên
 - Se perguntarem por evasão 2024→2025, responder que **não é identificável** com as Gold agregadas e a renumeração de RA. Oferecer comparação apenas de totais por ano, claramente rotulada como **variação no número de registros do PEDE**.
 - Os 468 estudantes com registros em 2022/2023/2024 e os 434 com INDE válido nesses três anos são uma **coorte observada definida por seleção** e não demonstram, isoladamente, a taxa de retenção da ONG.
 - Não inventar cenários como se fossem fatos. Cenários hipotéticos podem ser apresentados somente com rotulagem explícita e sem atribuir condições reais aos estudantes.
+
+## Segurança do Genie — descoberta no segundo reteste independente
+
+- A resposta sobre evasão 2024→2025 gerou SQLs que tentaram acessar `bronze_pede_2024`, `bronze_pede_2025`, `silver_aluno_ano_indicadores_v3` e `gold_inde_estavel_ieg_iaa` (03g) — fontes **não autorizadas** para o agente. Mesmo que consultas falhem por privilégios, tentativa não equivale a aprovação de governança. Não compartilhar o agente até conferir status de execução e a lista de objetos anexados.
+- Na configuração **Configure > Data / Sources** manter **somente** Gold agregadas aprovadas; remover objetos fora da allowlist e revisar possíveis recursos anexos, incluindo subagentes e funções. Confirmar com **Monitor / Query history** se a execução foi bloqueada, sem copiar/expor linhas sensíveis.
+- Instruções de linguagem NÃO substituem controles de acesso. O Databricks aplica privilégios Unity Catalog por usuário; fontes anexadas e privilégios efetivos devem ser inspecionados. Mais detalhes: https://docs.databricks.com/aws/en/genie-agents/set-up.
+- Não afirmar "retenção robusta" a partir de 468 RAs presentes em 2022–2024 ou dos 434 com INDE completo; os indicadores medem uma coorte observada e sua completude, não taxas oficiais de permanência.
+- A redução de 1.156 para 1.062 registros PEDE (−94) não mede evasão. Sob cenário hipotético de contagens comparáveis sem mudança de cobertura, **novos ingressantes exigiriam saídas ainda maiores** para produzir a redução líquida de 94; nunca apresentar o contrário.
