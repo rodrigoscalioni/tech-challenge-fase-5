@@ -18,3 +18,12 @@ Antes da entrega, comparar ao menos cinco respostas do Genie com SQL de referên
 - Populações anuais não são independentes se há estudantes em comum; preferir "grupos de composição variável".
 - Sempre usar SQL derivado das fontes Gold; evitar tabelas ou visualizações com constantes numéricas embutidas quando as fontes puderem ser consultadas.
 - Interpretar 620 INDEs válidos entre os demais registros em 2024 como avaliações válidas fora da coorte de 434, não como 620 novos estudantes. O total de demais registros em 2024 é 722, dos quais 620 têm INDE válido.
+
+## Regra exata para INDE relativamente estável (Gold 03g e 03h)
+
+- **Critério operacional (obrigatório):** para um mesmo RA presente nos três anos com valores válidos, calcular a amplitude `max(INDE_2022, INDE_2023, INDE_2024) - min(INDE_2022, INDE_2023, INDE_2024)`. É estável apenas se a amplitude for **no máximo 0,50 ponto** para a visão pública agregada 03h.
+- **NÃO** definir estabilidade como `ABS(INDE_2024 - INDE_2022) <= 0.50`, pois isso ignora oscilações intermediárias em 2023 e não corresponde ao SQL executado.
+- A coorte de referência possui 434 estudantes; 93 satisfazem a amplitude; 62/93 (66,67%) aumentaram IEG **ou** IAA entre 2022 e 2024; 31 não aumentaram nenhum deles. Isso não significa que as médias desses indicadores cresceram: IEG médio da mudança −0,4640; IAA −0,1633.
+- “Não aumentou” significa mudança **menor ou igual a zero**: não afirmar que todos diminuíram. Não inventar distribuições de quedas, médias dos subgrupos ou magnitudes individuais não presentes na Gold.
+- Se ilustrar conceitos com números hipotéticos, rotular explicitamente como **exemplos fictícios**, nunca como padrões observados.
+- A Gold 03h é a fonte autorizada para essa pergunta; a visão diagnóstica 03g não deve ser conectada ao agente.
