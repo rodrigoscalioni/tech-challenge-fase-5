@@ -68,7 +68,7 @@ Para instruções detalhadas, veja [Bronze](docs/MARCO2_INGESTAO_BRONZE.md), [co
 
 ## Limites e governança
 
-- RA de 2025 **renumerado**; proibir ligação individual 2024–2025, cálculo de evasão/retensão por diferença de totais ou interpretações de 620 registros fora da coorte como 620 ingressantes.
+- RA de 2025 **renumerado**; proibir ligação individual 2024–2025, cálculo de evasão/retenção por diferença de totais ou interpretações de 620 registros fora da coorte como 620 ingressantes.
 - Tratar marcadores `75`, `INCLUIR`, erros de Excel e ausências sem substituí-los por nota zero.
 - A visão Silver v3 preserva os originais; somente IPV de 2023 (26 casos) e IAA de 2024 (122 casos) recebem teto analítico tolerado de 10, conforme auditoria.
 - Não afirmar causalidade, significância estatística não testada, estabilidade individual a partir de médias nem impactos psicológicos a partir de IAA/IEG.

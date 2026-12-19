@@ -40,3 +40,13 @@
 ## Observação sobre rastreabilidade
 
 Documentos históricos de `docs/marco1` a `docs/marco5` mantêm partes da cronologia e de hipóteses originalmente formuladas. Isso não significa que essas hipóteses continuem sendo o estado atual do projeto: **o README, a arquitetura e os índices das pastas descrevem a implementação vigente**, enquanto os marcos registram como as decisões foram tomadas. Não reescrevemos o histórico de commits.
+
+## Verificação estática de integridade
+
+Na revisão editorial foram inspecionados **136 links relativos em 28 arquivos de texto selecionados**, confrontando os caminhos com a árvore da branch principal. **Nenhum caminho interno quebrado foi encontrado nessa amostra.** A conferência inclui README, arquitetura, índices de SQL/notebooks/scripts/Genie, documentos de entrega e marcos analíticos. Links externos e restritos (por exemplo, dashboard Databricks) **não são validados por essa checagem**; requerem teste no navegador do avaliador.
+
+A árvore da branch principal foi inspecionada: há documentação e código versionados, além do PDF agregado do dashboard. **Não foram encontrados arquivos XLSX, CSVs de alunos, dumps de Bronze/Silver ou arquivos de chaves por nome de arquivo**. O dicionário de campos em CSV é um artefato de metadados, não uma exportação de observações individuais. Foram verificadas assinaturas evidentes de segredos (como tokens GitHub, chaves AWS e blocos de chave privada) em arquivos inspecionados, sem correspondências; **isso não substitui uma revisão humana integral** nem valida novos uploads.
+
+O PDF hospedado é confirmado pelo diretório do GitHub. O link de origem XLSX e o acesso externo à URL do dashboard não foram testados com a identidade de um avaliador. Além disso, testes Python de reconstrução não foram reexecutados nessa **revisão editorial remota**; resultados de execução e validação pertencem aos marcos documentados e ao Databricks.
+
+**Itens não encontrados no repositório na inspeção:** apresentação final PPT/PDF, roteiro final editável DOCX e vídeo gravado. Foram gerados na conversa, ou ainda devem ser produzidos, mas **não devem ser declarados como arquivos hospedados no GitHub** até confirmação do upload. O TXT permanece marcado como rascunho.
