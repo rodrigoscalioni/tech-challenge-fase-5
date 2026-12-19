@@ -1,6 +1,6 @@
 # Marco 4 — Planejamento da camada Gold
 
-**Status:** Gold 03a–03e criadas e reconciliadas no Databricks em 12/12/2026. Protótipo de dashboard pendente; validação das colunas finais de 03c pendente.
+**Estado consolidado:** Gold 03a–03h criadas e validadas nos testes documentados, com ressalva de conferência das colunas finais da saída 03c. O dashboard de quatro abas foi concluído e publicado com acesso controlado; o Genie Agent foi configurado e testado. **As seções abaixo preservam a cronologia do desenvolvimento** e podem conter linguagem de planejamento da época.
 
 ## Primeira entrega: indicadores agregados por ano
 
@@ -138,6 +138,6 @@ A Gold 03d **foi criada e validada quanto à contagem e à consistência do cál
 
 **Ressalva:** não assumir que INDE é perfeitamente comparável metodologicamente entre 2022 e 2024 sem verificar fórmulas e procedimentos; não inferir efeito causal do programa. Exibir N válido, cobertura e população comparada.
 
-## Transição: do diagnóstico para o dashboard
+## Transição histórica: do diagnóstico para o dashboard (registrada em 12/12/2026)
 
 A fase analítica inicial 03a–03e está **executada e conciliada**. Evitar abrir novas consultas exploratórias sem pergunta ou teste definido. Próximo artefato: [plano de dashboard](../marco5/PLANO_DASHBOARD.md), com três páginas e fontes Gold já existentes. Pendência residual: conferir as colunas finais da saída 03c, pois o print compartilhado ficou cortado; não impedir o protótipo do dashboard por esse detalhe.

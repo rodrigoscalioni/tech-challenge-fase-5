@@ -1,5 +1,7 @@
 # Fase 5 · Marco 1 — Fundação de Dados
 
+**Nota de atualização editorial:** documento histórico da fundação. Os campos marcados “a validar” refletem a análise inicial; a implementação e as contagens consolidadas de 2025 foram validadas posteriormente. Consulte o [README principal](../../README.md), a [arquitetura](../arquitetura.md) e as [decisões](../decisoes.md) para o estado vigente. Não reinterpretar achados históricos como validações ainda abertas.
+
 **Status:** contrato de dados v0.2 para validação.  
 **Fonte de registros individuais:** `BASE DE DADOS PEDE - DATATHON.xlsx`, com abas `PEDE2022`, `PEDE2023`, `PEDE2024` e `PEDE2025`.  
 **Demais arquivos:** referências metodológicas e contextuais, não novas fontes de registros individuais.

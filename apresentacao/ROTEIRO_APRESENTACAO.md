@@ -1,6 +1,6 @@
 # Roteiro da apresentação gerencial — Tech Challenge Fase 5
 
-**Status:** roteiro editorial para criação posterior de PPT/PDF. Não é a apresentação final.
+**Status:** roteiro **preliminar histórico** (proposta inicial de nove slides). Uma apresentação executiva editável de **12 slides**, com imagens reais do dashboard, e seu PDF foram produzidos posteriormente na conversa. Esses arquivos binários **ainda não estavam hospedados no GitHub na última conferência**; o roteiro abaixo não deve ser confundido com a versão final.
 
 **Proposta:** 9 slides, linguagem de negócio, poucos números por tela, print real do Databricks em vez de gráficos fictícios. Duração de fala aproximada: 4–6 minutos se também reutilizado no vídeo (o vídeo terá roteiro próprio de até 5 minutos).
 

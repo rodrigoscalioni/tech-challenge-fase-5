@@ -1,6 +1,6 @@
 # Marco 3 — Contrato inicial da Silver (PEDE 2022–2025)
 
-**Status: Silver v1 criada em 05/12/2026; alguns mapeamentos de fase, auditorias e testes de qualidade ampliados ainda pendentes.**
+**Estado consolidado:** Silver v1 foi criada em 05/12/2026; mapeamento de fases v2 e view de indicadores v3 foram executados e auditados. As auditorias 02d–02k foram documentadas, com ressalvas longitudinais preservadas. **Este arquivo registra a evolução histórica do contrato Silver**; os trechos que mencionam etapas pendentes descrevem o momento em que foram redigidos.
 
 Fonte de registros: a única planilha oficial `BASE DE DADOS PEDE - DATATHON.xlsx` da FIAP, já ingerida na Bronze. As posições abaixo provêm do `manifest.json` gerado a partir das quatro abas. As colunas na Bronze são `c001`, `c002`, etc., para preservar cabeçalhos repetidos.
 

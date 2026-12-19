@@ -1,6 +1,6 @@
 # Roteiro do vídeo demonstrativo — até 5 minutos
 
-**Status:** texto-base, a gravação deve ser feita por **ao menos uma pessoa real do grupo**. Meta: **4min45s** para margem de segurança; não exceder 5min. Exibir voz e participação identificável do apresentador (câmera em abertura/encerramento ou janela de webcam durante a gravação). Confirmar se a instituição exige imagem visível ou basta participação audível.
+**Status:** roteiro-base histórico. A versão completa editável foi produzida posteriormente em DOCX/Markdown na conversa, com duração planejada de **4min48s**; seu upload permanente ainda deve ser confirmado. A **gravação do vídeo continua pendente** e deve ser feita por **ao menos uma pessoa real do grupo**. O quadro abaixo preserva a previsão inicial de **4min45s**; não exceder cinco minutos. Exibir voz e participação identificável do apresentador (câmera em abertura/encerramento ou janela de webcam durante a gravação). Confirmar se a instituição exige imagem visível ou basta participação audível.
 
 | Trecho | Tempo | O que mostrar | Fala sugerida |
 |---|---|---|---|
