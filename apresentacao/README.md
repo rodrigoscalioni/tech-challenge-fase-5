@@ -1,8 +1,10 @@
 # Apresentação e entrega
 
-Aqui serão documentados o roteiro executivo, capturas de tela sem dados individuais, evidências de validação, apresentação final e roteiro de vídeo de até 5 minutos.
+A estrutura executiva do Tech Challenge reúne storytelling, evidências reais do Databricks, recomendações e limitações metodológicas.
 
-Os artefatos finais serão adicionados após a validação do pipeline, dashboard e Genie.
+**Apresentação PPTX e roteiro completo de gravação produzidos nesta etapa:** foram gerados na conversa os arquivos `Passos_Magicos_Tech_Challenge_Fase_5_Apresentacao.pptx` (12 slides, incluindo anexo de evidências), a respectiva exportação PDF e `Passos_Magicos_Roteiro_Video_5_Minutos.docx` (roteiro editável cronometrado em 4min48s), além de uma versão Markdown. **Atenção: os arquivos binários estão disponíveis para baixar na conversa e ainda precisam ser enviados para esta pasta do repositório.** Não criar links permanentes fictícios no TXT até confirmar o upload.
+
+O roteiro utiliza o dashboard publicado, os testes do Genie, os números auditados da Gold e as restrições de RA de 2025. A gravação do vídeo com integrante do grupo continua pendente. Documentos de planejamento: [roteiro inicial](ROTEIRO_VIDEO_5_MIN.md) e [narrativa dos slides](ROTEIRO_APRESENTACAO.md).
 
 ## Revisão editorial final do GitHub (Marco 8)
 
